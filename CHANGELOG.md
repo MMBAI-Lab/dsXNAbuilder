@@ -6,6 +6,8 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-05
+
 ### Added
 - Anonymous visit counts with Umami on danslab.xyz: no cookies, and the page address is sent
   without its query, which holds the strands.
@@ -49,3 +51,5 @@ First public version.
   every library residue built with AmberTools (tleap, sander); end-to-end test of the web app.
 
 [0.2.0]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.2.0
+
+[0.2.1]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.2.1
