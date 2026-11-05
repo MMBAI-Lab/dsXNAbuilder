@@ -6,6 +6,10 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+### Added
+- Anonymous visit counts with Umami on danslab.xyz: no cookies, and the page address is sent
+  without its query, which holds the strands.
+
 ### Changed
 - Every source file carries a copyright notice and an SPDX license identifier
   (GPL-3.0-or-later).
