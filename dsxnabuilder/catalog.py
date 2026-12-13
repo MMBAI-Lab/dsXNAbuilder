@@ -128,3 +128,7 @@ class Catalog:
 
     def __contains__(self, code: str) -> bool:
         return code in self._by_code
+
+    def by_moiety(self, moiety: str) -> List[Fragment]:
+        """The fragments of one moiety: "backbone", "sugar" or "base"."""
+        return [f for f in self.fragments if f.moiety == moiety]

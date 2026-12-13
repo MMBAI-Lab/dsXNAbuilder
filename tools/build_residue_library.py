@@ -148,10 +148,14 @@ def ambiguous_backbones(catalog, modxna_dir: str) -> dict:
     return out
 
 
-def extended(catalog, review: dict) -> list:
-    """Each catalogue fragment outside the curated set, with canonical partners."""
+def extended(catalog, review: dict, modxna_dir: str = MODXNA) -> list:
+    """Each catalogue fragment outside the curated set, with canonical partners.
+
+    ``modxna_dir`` is the modXNA checkout the residues are built from: the
+    configuration at P of its backbone fragments decides which are left out.
+    """
     have = {c for job in curated() for c in job[:3]}
-    have |= set(ambiguous_backbones(catalog, MODXNA))
+    have |= set(ambiguous_backbones(catalog, modxna_dir))
     protected = set(review.get("protected", {}).get("codes", []))
     out = []
     for f in catalog.by_moiety("base"):
@@ -318,7 +322,7 @@ def main(argv=None) -> int:
     jobs = curated()
     skipped = {}
     if a.set == "extended":
-        jobs += extended(catalog, review) + [j for j in EXTRA if j not in jobs]
+        jobs += extended(catalog, review, a.modxna) + [j for j in EXTRA if j not in jobs]
         skipped = ambiguous_backbones(catalog, a.modxna)
     if a.only:
         jobs = []

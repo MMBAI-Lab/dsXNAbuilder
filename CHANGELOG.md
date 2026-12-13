@@ -6,6 +6,11 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+### Fixed
+- `tools/build_residue_library.py --set extended` failed since 0.2.0 (`Catalog.by_moiety` had
+  been removed); it now also checks the configuration at P on the backbone fragments of the
+  modXNA checkout given with `--modxna`, not on those of `external/modxna`.
+
 ## [0.2.1] - 2026-11-05
 
 ### Added
