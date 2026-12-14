@@ -180,7 +180,22 @@ def extended(catalog, review: dict, modxna_dir: str = MODXNA) -> list:
                              ("RC3", ["RAA", "RCC", "RGG", "RUU"])):
             for base in bases:
                 out += [(f.code, sugar, base, "int"), (f.code, sugar, base, "3cap")]
+    # the natural modifications of mod26 combine a modified base with 2'-O-methyl or
+    # another sugar, which the canonical partners above do not cover
+    for bb, sugar, base in natural_triplets():
+        for job in ((bb, sugar, base, "int"), (bb, sugar, base, "3cap"),
+                    (CAP_5_OH, sugar, base, "5cap")):
+            if job not in out:
+                out.append(job)
     return out
+
+
+def natural_triplets(path: str = os.path.join(ROOT, "data", "natural_modifications.json")) -> list:
+    """The modXNA triplets of the natural modifications (tools/build_natural_mods.py)."""
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [tuple(e["triplet"]) for e in json.load(fh)["entries"]]
 
 
 def validate_on_scaffold(job, text: str, catalog, families, fibers) -> Optional[str]:

@@ -1,0 +1,2077 @@
+{
+ "schema": "dsxnabuilder/natural_modifications/1",
+ "source": {
+  "repository": "https://github.com/cbergonzo/mod26",
+  "commit": "0fb63d77842a705a10f356ef2d0cfe4526f2715e",
+  "file": "MasterList.csv",
+  "sha256": "e8ecff2401fe9b4ec27dbad1792609b14953ecc5c827595b50eb520bd2f3a510"
+ },
+ "entries": [
+  {
+   "name": "1-methyladenosine",
+   "short": "m1A",
+   "code": "1MA",
+   "residue": "1MA",
+   "type": "base",
+   "mod08": "1MA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M1A"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-hydroxynorvalyl carbamoyladenosine",
+   "short": "ms2hn6A",
+   "code": "26A",
+   "residue": "26A",
+   "type": "base",
+   "mod08": "26A",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "SHA"
+   ]
+  },
+  {
+   "name": "2-methyladenosine",
+   "short": "m2A",
+   "code": "2MA",
+   "residue": "2MA",
+   "type": "base",
+   "mod08": "2MA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M2A"
+   ]
+  },
+  {
+   "name": "2'-O-ribosylphosphate adenosine",
+   "short": "",
+   "code": "2RA",
+   "residue": "",
+   "type": "",
+   "mod08": "2RA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "2RP",
+    "RAA"
+   ]
+  },
+  {
+   "name": "N6-methyl-N6-threonylcarbamoyladenosine",
+   "short": "m6t6A",
+   "code": "66A",
+   "residue": "66A",
+   "type": "base",
+   "mod08": "66A",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "T6A"
+   ]
+  },
+  {
+   "name": "N6-acetyladenosine",
+   "short": "ac6A",
+   "code": "6AA",
+   "residue": "6AA",
+   "type": "base",
+   "mod08": "6AA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "A6A"
+   ]
+  },
+  {
+   "name": "N6-glycinylcarbamoyladenosine",
+   "short": "g6A",
+   "code": "6GA",
+   "residue": "6GA",
+   "type": "base",
+   "mod08": "6GA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "G6A"
+   ]
+  },
+  {
+   "name": "N6-isopentenyladenosine",
+   "short": "i6A",
+   "code": "6IA",
+   "residue": "6IA",
+   "type": "base",
+   "mod08": "6IA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "I6A"
+   ]
+  },
+  {
+   "name": "N6-methyladenosine",
+   "short": "m6A",
+   "code": "6MA",
+   "residue": "6MA",
+   "type": "base",
+   "mod08": "6MA",
+   "mod08_alternate": "M2A",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "N6A"
+   ]
+  },
+  {
+   "name": "N6-threonylcarbamoyladenosine",
+   "short": "",
+   "code": "6TA",
+   "residue": "6TA",
+   "type": "",
+   "mod08": "6TA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "T6A"
+   ]
+  },
+  {
+   "name": "N6,N6-dimethyladenosine",
+   "short": "m6,6A",
+   "code": "DMA",
+   "residue": "",
+   "type": "base",
+   "mod08": "DMA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M6A"
+   ]
+  },
+  {
+   "name": "N6-(cis-hydroxyisopentenyl)adenosine",
+   "short": "io6A",
+   "code": "HIA",
+   "residue": "HIA",
+   "type": "base",
+   "mod08": "HIA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "IOA"
+   ]
+  },
+  {
+   "name": "N6-hydroxynorvalylcarbamoyladenosine",
+   "short": "hn6A",
+   "code": "HNA",
+   "residue": "HNA",
+   "type": "base",
+   "mod08": "HNA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "H6A"
+   ]
+  },
+  {
+   "name": "1,2'-O-dimethyladenosine",
+   "short": "m1Am",
+   "code": "M2A",
+   "residue": "M2A",
+   "type": "base+sugar",
+   "mod08": "M2A",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M1A"
+   ]
+  },
+  {
+   "name": "N6,2'-O-dimethyladenosine",
+   "short": "m6Am",
+   "code": "MMA",
+   "residue": "MMA",
+   "type": "base+sugar",
+   "mod08": "MMA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "N6A"
+   ]
+  },
+  {
+   "name": "2'-O-methyladenosine",
+   "short": "",
+   "code": "MRA",
+   "residue": "MRA",
+   "type": "",
+   "mod08": "MRA",
+   "mod08_alternate": "A2M",
+   "triplet": [
+    "RPO",
+    "OME",
+    "RAA"
+   ]
+  },
+  {
+   "name": "N6,N6,2'-O-trimethyladenosine",
+   "short": "m6,6Am",
+   "code": "MTA",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "MTA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M6A"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-(cis-hydroxyisopentenyl) adenosine",
+   "short": "ms2io6A",
+   "code": "SIA",
+   "residue": "SIA",
+   "type": "base",
+   "mod08": "SIA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "S6A"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-methyladenosine",
+   "short": "ms2m6A",
+   "code": "SMA",
+   "residue": "SMA",
+   "type": "base",
+   "mod08": "SMA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MSA"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-isopentenyladenosine",
+   "short": "ms2i6A",
+   "code": "SPA",
+   "residue": "SPA",
+   "type": "base",
+   "mod08": "SPA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "SIA"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-threonylcarbamoyladenosine",
+   "short": "ms2t6A",
+   "code": "STA",
+   "residue": "STA",
+   "type": "base",
+   "mod08": "STA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "STA"
+   ]
+  },
+  {
+   "name": "2- methylthiomethylenethio-N6-isopentenyl-adenosine",
+   "short": "msms2i6A",
+   "code": "MPI",
+   "residue": "MPI",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "TMA"
+   ]
+  },
+  {
+   "name": "2,8-dimethyladenosine",
+   "short": "m2,8A",
+   "code": "28A",
+   "residue": "28A",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "DMA"
+   ]
+  },
+  {
+   "name": "2-methylthio cyclic N6-threonylcarbamoyladenosine",
+   "short": "ms2ct6A",
+   "code": "MCA",
+   "residue": "MCA",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MTA"
+   ]
+  },
+  {
+   "name": "2-methylthio-N6-isopentenyl-adenosine-5'-monophosphate",
+   "short": "pms2i6A",
+   "code": "IMA",
+   "residue": "IMA",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MIA"
+   ]
+  },
+  {
+   "name": "8-methyladenosine",
+   "short": "m8A",
+   "code": "8MA",
+   "residue": "8MA",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M8A"
+   ]
+  },
+  {
+   "name": "cyclic N6-threonylcarbamoyladenosine",
+   "short": "ct6A",
+   "code": "CTC",
+   "residue": "CTC",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CTA"
+   ]
+  },
+  {
+   "name": "hydroxy-N6-threonylcarbamoyladenosine",
+   "short": "ht6A",
+   "code": "T6A",
+   "residue": "T6A",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "HTA"
+   ]
+  },
+  {
+   "name": "N6-formyladenosine",
+   "short": "f6A",
+   "code": "FOA",
+   "residue": "FOA",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "F6A"
+   ]
+  },
+  {
+   "name": "N6-hydroxymethyladenosine",
+   "short": "hm6A",
+   "code": "N6H",
+   "residue": "N6H",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "HMA"
+   ]
+  },
+  {
+   "name": "N6-threonylcarbamoyladenosine-5'-monophosphate",
+   "short": "pt6A",
+   "code": "T6P",
+   "residue": "T6P",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "TCA"
+   ]
+  },
+  {
+   "name": "2-thiocytidine",
+   "short": "s2C",
+   "code": "2SC",
+   "residue": "2SC",
+   "type": "base",
+   "mod08": "2SC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "S2C"
+   ]
+  },
+  {
+   "name": "3-methylcytidine",
+   "short": "m3C",
+   "code": "3MC",
+   "residue": "3MC",
+   "type": "base",
+   "mod08": "3MC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M3C"
+   ]
+  },
+  {
+   "name": "N4-acetylcytidine",
+   "short": "ac4C",
+   "code": "4AC",
+   "residue": "4AC",
+   "type": "base",
+   "mod08": "4AC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "A4C"
+   ]
+  },
+  {
+   "name": "N4-methylcytidine",
+   "short": "m4C",
+   "code": "4MC",
+   "residue": "4MC",
+   "type": "base",
+   "mod08": "4MC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "N4C"
+   ]
+  },
+  {
+   "name": "5-formylcytidine",
+   "short": "f5C",
+   "code": "5FC",
+   "residue": "5FC",
+   "type": "base",
+   "mod08": "5FC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "F5C"
+   ]
+  },
+  {
+   "name": "5-methylcytidine",
+   "short": "m5C",
+   "code": "5MC",
+   "residue": "5MC",
+   "type": "base",
+   "mod08": "5MC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M5C"
+   ]
+  },
+  {
+   "name": "5-hydroxymethylcytidine",
+   "short": "hm5C",
+   "code": "HMC",
+   "residue": "HMC",
+   "type": "base",
+   "mod08": "HMC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "H5C"
+   ]
+  },
+  {
+   "name": "2-lysidine",
+   "short": "k2C",
+   "code": "K2C",
+   "residue": "",
+   "type": "base",
+   "mod08": "K2C",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "K2C"
+   ]
+  },
+  {
+   "name": "N4-acetyl-2'-O-methylcytidine",
+   "short": "ac4Cm",
+   "code": "MAC",
+   "residue": "MAC",
+   "type": "base+sugar",
+   "mod08": "MAC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "A4C"
+   ]
+  },
+  {
+   "name": "5-formyl-2'-O-methylcytidine",
+   "short": "f5Cm",
+   "code": "MFC",
+   "residue": "MFC",
+   "type": "base",
+   "mod08": "MFC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "F5C"
+   ]
+  },
+  {
+   "name": "5,2'-O-dimethylcytidine",
+   "short": "m5Cm",
+   "code": "MMC",
+   "residue": "MMC",
+   "type": "base+sugar",
+   "mod08": "MMC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M5C"
+   ]
+  },
+  {
+   "name": "2'-O-methylcitidine",
+   "short": "",
+   "code": "MRC",
+   "residue": "MRC",
+   "type": "",
+   "mod08": "MRC",
+   "mod08_alternate": "OMC",
+   "triplet": [
+    "RPO",
+    "OME",
+    "RCC"
+   ]
+  },
+  {
+   "name": "N4,2'-O-dimethylcytidine",
+   "short": "m4Cm",
+   "code": "M4C",
+   "residue": "M4C",
+   "type": "base+sugar",
+   "mod08": "M4C",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "N4C"
+   ]
+  },
+  {
+   "name": "N4,N4,2'-O-trimethylcytidine",
+   "short": "m4,4Cm",
+   "code": "MTC",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "MTC",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M4C"
+   ]
+  },
+  {
+   "name": "2'-O-methyl-5-hydroxymethylcytidine",
+   "short": "hm5Cm",
+   "code": "5HC",
+   "residue": "5HC",
+   "type": "base+sugar",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "H5C"
+   ]
+  },
+  {
+   "name": "5-hydroxycytidine",
+   "short": "ho5C",
+   "code": "HCM",
+   "residue": "HCM",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "O5C"
+   ]
+  },
+  {
+   "name": "agmatidine",
+   "short": "C+",
+   "code": "AGM",
+   "residue": "AGM",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "BPC"
+   ]
+  },
+  {
+   "name": "N4,N4-dimethylcytidine",
+   "short": "m4,4C",
+   "code": "M2C",
+   "residue": "",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M4C"
+   ]
+  },
+  {
+   "name": "1-methylguanosine",
+   "short": "m1G",
+   "code": "1MG",
+   "residue": "1MG",
+   "type": "base",
+   "mod08": "1MG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M1G"
+   ]
+  },
+  {
+   "name": "N2,7-dimethylguanosine",
+   "short": "m2,7G",
+   "code": "27G",
+   "residue": "27G",
+   "type": "base",
+   "mod08": "27G",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "7MG"
+   ]
+  },
+  {
+   "name": "N2-methylguanosine",
+   "short": "m2G",
+   "code": "2MG",
+   "residue": "2MG",
+   "type": "base",
+   "mod08": "2MG",
+   "mod08_alternate": "G7M",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M2G"
+   ]
+  },
+  {
+   "name": "2'-O-ribosylphosphate guanosine",
+   "short": "",
+   "code": "2RG",
+   "residue": "",
+   "type": "",
+   "mod08": "2RG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "2RP",
+    "RGG"
+   ]
+  },
+  {
+   "name": "7-methylguanosine",
+   "short": "m7G",
+   "code": "7MG",
+   "residue": "7MG",
+   "type": "base",
+   "mod08": "7MG",
+   "mod08_alternate": "UBG",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M7G"
+   ]
+  },
+  {
+   "name": "undermodified hydroxywybutosine",
+   "short": "OHyWx",
+   "code": "BUG",
+   "residue": "BUG",
+   "type": "base",
+   "mod08": "BUG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "OHW"
+   ]
+  },
+  {
+   "name": "7-aminomethyl-7-deazaguanosine",
+   "short": "preQ1",
+   "code": "DAG",
+   "residue": "DAG",
+   "type": "base",
+   "mod08": "DAG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "NMG"
+   ]
+  },
+  {
+   "name": "7-cyano-7-carbaguanine",
+   "short": "preQ0base",
+   "code": "DCG",
+   "residue": "DCG",
+   "type": "base",
+   "mod08": "DCG",
+   "mod08_alternate": "M2G",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "C7G"
+   ]
+  },
+  {
+   "name": "N2,N2-dimethylguanosine",
+   "short": "m2,2G",
+   "code": "DMG",
+   "residue": "",
+   "type": "base",
+   "mod08": "DMG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "2MG"
+   ]
+  },
+  {
+   "name": "4-demethylwyosine",
+   "short": "imG-14",
+   "code": "DWG",
+   "residue": "DWG",
+   "type": "base",
+   "mod08": "DWG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "I4G"
+   ]
+  },
+  {
+   "name": "epoxyqueuosine",
+   "short": "oQ",
+   "code": "EQG",
+   "residue": "EQG",
+   "type": "base",
+   "mod08": "EQG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "EOQ"
+   ]
+  },
+  {
+   "name": "hydroxywybutosine",
+   "short": "OHyW",
+   "code": "HWG",
+   "residue": "HWG",
+   "type": "base",
+   "mod08": "HWG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "HWB"
+   ]
+  },
+  {
+   "name": "isowyosine",
+   "short": "imG2",
+   "code": "IWG",
+   "residue": "IWG",
+   "type": "base",
+   "mod08": "IWG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "IG2"
+   ]
+  },
+  {
+   "name": "N2,7,2'-O-trimethylguanosine",
+   "short": "m2,7Gm",
+   "code": "M7G",
+   "residue": "M7G",
+   "type": "base+sugar",
+   "mod08": "M7G",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "7MG"
+   ]
+  },
+  {
+   "name": "N2,2'-O-dimethylguanosine",
+   "short": "m2Gm",
+   "code": "MMG",
+   "residue": "MMG",
+   "type": "base+sugar",
+   "mod08": "MMG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M2G"
+   ]
+  },
+  {
+   "name": "1,2'-O-dimethylguanosine",
+   "short": "m1Gm",
+   "code": "M1G",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "M1G",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M1G"
+   ]
+  },
+  {
+   "name": "2'-O-methylguanosine",
+   "short": "",
+   "code": "MRG",
+   "residue": "MRG",
+   "type": "",
+   "mod08": "MRG",
+   "mod08_alternate": "OMG",
+   "triplet": [
+    "RPO",
+    "OME",
+    "RGG"
+   ]
+  },
+  {
+   "name": "N2,N2,2'-O-trimethylguanosine",
+   "short": "m2,2Gm",
+   "code": "MTG",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "MTG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "2MG"
+   ]
+  },
+  {
+   "name": "N2,N2,7-trimethylguanosine",
+   "short": "m2,2,7G",
+   "code": "N2G",
+   "residue": "",
+   "type": "base",
+   "mod08": "N2G",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "TMG"
+   ]
+  },
+  {
+   "name": "peroxywybutosine",
+   "short": "o2yW",
+   "code": "PBG",
+   "residue": "PBG",
+   "type": "base",
+   "mod08": "PBG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "IPG"
+   ]
+  },
+  {
+   "name": "galactosyl-queuosine",
+   "short": "galQ",
+   "code": "QGG",
+   "residue": "QGG",
+   "type": "base",
+   "mod08": "QGG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "GAQ"
+   ]
+  },
+  {
+   "name": "mannosyl-queuosine",
+   "short": "manQ",
+   "code": "QMG",
+   "residue": "QMG",
+   "type": "base",
+   "mod08": "QMG",
+   "mod08_alternate": "QUO",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MQG"
+   ]
+  },
+  {
+   "name": "queuosine",
+   "short": "Q",
+   "code": "QUG",
+   "residue": "QUG",
+   "type": "base",
+   "mod08": "QUG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "QUE"
+   ]
+  },
+  {
+   "name": "archaeosine",
+   "short": "G+",
+   "code": "RCG",
+   "residue": "RCG",
+   "type": "base",
+   "mod08": "RCG",
+   "mod08_alternate": "YG",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "ACG"
+   ]
+  },
+  {
+   "name": "wybutosine",
+   "short": "yW",
+   "code": "WBG",
+   "residue": "WBG",
+   "type": "base",
+   "mod08": "WBG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "WYB"
+   ]
+  },
+  {
+   "name": "methylwyosine",
+   "short": "mimG",
+   "code": "WMG",
+   "residue": "WMG",
+   "type": "base",
+   "mod08": "WMG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MWG"
+   ]
+  },
+  {
+   "name": "wyosine",
+   "short": "imG",
+   "code": "WYG",
+   "residue": "WYG",
+   "type": "base",
+   "mod08": "WYG",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "IMG"
+   ]
+  },
+  {
+   "name": "7-aminocarboxypropyl-demethylwyosine",
+   "short": "yW-86",
+   "code": "MCM",
+   "residue": "MCM",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "YW8"
+   ]
+  },
+  {
+   "name": "7-aminocarboxypropylwyosine",
+   "short": "yW-72",
+   "code": "YWS",
+   "residue": "YWS",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "YW7"
+   ]
+  },
+  {
+   "name": "7-aminocarboxypropylwyosine methyl ester",
+   "short": "yW-58",
+   "code": "YWM",
+   "residue": "YWM",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "YW5"
+   ]
+  },
+  {
+   "name": "7-aminomethyl-7-carbaguanine",
+   "short": "preQ1base",
+   "code": "NMG",
+   "residue": "NMG",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "PQG"
+   ]
+  },
+  {
+   "name": "glutamyl-queuosine",
+   "short": "gluQ",
+   "code": "GQQ",
+   "residue": "GQQ",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "GLQ"
+   ]
+  },
+  {
+   "name": "methylated undermodified hydroxywybutosine",
+   "short": "OHyWy",
+   "code": "MHW",
+   "residue": "MHW",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "OMW"
+   ]
+  },
+  {
+   "name": "queuine",
+   "short": "Qbase",
+   "code": "QUE",
+   "residue": "QUE",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "BQG"
+   ]
+  },
+  {
+   "name": "wybutosine[C15(S)]-5'-monophosphate",
+   "short": "pyyW",
+   "code": "YBS",
+   "residue": "YBS",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "PYW"
+   ]
+  },
+  {
+   "name": "2-thiouridine",
+   "short": "s2U",
+   "code": "2SU",
+   "residue": "2SU",
+   "type": "base",
+   "mod08": "2SU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "SSU"
+   ]
+  },
+  {
+   "name": "3-(3-amino-3-carboxypropyl)uridine",
+   "short": "acp3U",
+   "code": "3AU",
+   "residue": "3AU",
+   "type": "base",
+   "mod08": "3AU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "N3U"
+   ]
+  },
+  {
+   "name": "3-methyluridine",
+   "short": "m3U",
+   "code": "3MU",
+   "residue": "3MU",
+   "type": "base",
+   "mod08": "3MU",
+   "mod08_alternate": "S4U",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M3U"
+   ]
+  },
+  {
+   "name": "4-thiouridine",
+   "short": "s4U",
+   "code": "4SU",
+   "residue": "4SU",
+   "type": "base",
+   "mod08": "4SU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "S4U"
+   ]
+  },
+  {
+   "name": "5-methyl-2-thiouridine",
+   "short": "m5s2U",
+   "code": "52U",
+   "residue": "52U",
+   "type": "base",
+   "mod08": "52U",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "5SU"
+   ]
+  },
+  {
+   "name": "5-methylaminomethyluridine",
+   "short": "mnm5U",
+   "code": "5AU",
+   "residue": "5AU",
+   "type": "base",
+   "mod08": "5AU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MNU"
+   ]
+  },
+  {
+   "name": "5-carboxymethyluridine",
+   "short": "cm5U",
+   "code": "5CU",
+   "residue": "5CU",
+   "type": "base",
+   "mod08": "5CU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "C5U"
+   ]
+  },
+  {
+   "name": "5-carboxymethylaminomethyluridine",
+   "short": "cmnm5U",
+   "code": "5DU",
+   "residue": "5DU",
+   "type": "base",
+   "mod08": "5DU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "COU"
+   ]
+  },
+  {
+   "name": "5-hydroxyuridine",
+   "short": "ho5U",
+   "code": "5HU",
+   "residue": "5HU",
+   "type": "base",
+   "mod08": "5HU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "H5U"
+   ]
+  },
+  {
+   "name": "5-methyluridine",
+   "short": "m5U",
+   "code": "5MU",
+   "residue": "5MU",
+   "type": "base",
+   "mod08": "5MU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M5U"
+   ]
+  },
+  {
+   "name": "5-taurinomethyluridine",
+   "short": "tm5U",
+   "code": "5TU",
+   "residue": "5TU",
+   "type": "base",
+   "mod08": "5TU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "T5U"
+   ]
+  },
+  {
+   "name": "5-carbamoylmethyluridine",
+   "short": "ncm5U",
+   "code": "BCU",
+   "residue": "BCU",
+   "type": "base",
+   "mod08": "BCU",
+   "mod08_alternate": "H2U",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CMU"
+   ]
+  },
+  {
+   "name": "5-(carboxyhydroxymethyl)uridine methyl ester",
+   "short": "mchm5U",
+   "code": "CMU",
+   "residue": "CMU",
+   "type": "base",
+   "mod08": "CMU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "HMU"
+   ]
+  },
+  {
+   "name": "dihydrouridine",
+   "short": "D",
+   "code": "DHU",
+   "residue": "DHU",
+   "type": "base",
+   "mod08": "DHU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "BDD"
+   ]
+  },
+  {
+   "name": "5-methyldihydrouridine",
+   "short": "m5D",
+   "code": "DMU",
+   "residue": "DMU",
+   "type": "base",
+   "mod08": "DMU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M5D"
+   ]
+  },
+  {
+   "name": "5-methylaminomethyl-2-thiouridine",
+   "short": "mnm5s2U",
+   "code": "ESU",
+   "residue": "ESU",
+   "type": "base",
+   "mod08": "ESU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MSU"
+   ]
+  },
+  {
+   "name": "5-carboxyhydroxymethyluridine",
+   "short": "chm5U",
+   "code": "HCU",
+   "residue": "HCU",
+   "type": "base",
+   "mod08": "HCU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CHU"
+   ]
+  },
+  {
+   "name": "5-(isopentenylaminomethyl)uridine",
+   "short": "",
+   "code": "IAU",
+   "residue": "IAU",
+   "type": "",
+   "mod08": "IAU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "INU"
+   ]
+  },
+  {
+   "name": "5-(isopentenylaminomethyl)-2-thiouridine",
+   "short": "",
+   "code": "ISU",
+   "residue": "",
+   "type": "",
+   "mod08": "ISU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "ISU"
+   ]
+  },
+  {
+   "name": "3,2'-O-dimethyluridine",
+   "short": "m3Um",
+   "code": "M3U",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "M3U",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M3U"
+   ]
+  },
+  {
+   "name": "5-carboxymethylaminomethyl-2'-O-methyluridine",
+   "short": "cmnm5Um",
+   "code": "MAU",
+   "residue": "MAU",
+   "type": "base+sugar",
+   "mod08": "MAU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "COU"
+   ]
+  },
+  {
+   "name": "5-carbamoylmethyl-2'-O-methyluridine",
+   "short": "ncm5Um",
+   "code": "MCU",
+   "residue": "MCU",
+   "type": "base+sugar",
+   "mod08": "MCU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "CMU"
+   ]
+  },
+  {
+   "name": "5-methoxycarbonylmethyl-2'-O-methyluridine",
+   "short": "mcm5Um",
+   "code": "MEU",
+   "residue": "MEU",
+   "type": "base+sugar",
+   "mod08": "MEU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "MCU"
+   ]
+  },
+  {
+   "name": "5-(isopentenylaminomethyl)-2'-O-methyluridine",
+   "short": "",
+   "code": "MIU",
+   "residue": "MIU",
+   "type": "",
+   "mod08": "MIU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "INU"
+   ]
+  },
+  {
+   "name": "5,2'-O-dimethyluridine",
+   "short": "m5Um",
+   "code": "MMU",
+   "residue": "MMU",
+   "type": "base+sugar",
+   "mod08": "MMU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M5U"
+   ]
+  },
+  {
+   "name": "2'-O-methylpseudouridine",
+   "short": "",
+   "code": "MRU",
+   "residue": "MRU",
+   "type": "",
+   "mod08": "MRU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "PUU"
+   ]
+  },
+  {
+   "name": "2-thio-2'-O-methyluridine",
+   "short": "s2Um",
+   "code": "MSU",
+   "residue": "MSU",
+   "type": "base+sugar",
+   "mod08": "MSU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "SSU"
+   ]
+  },
+  {
+   "name": "uridine 5-oxyacetic acid",
+   "short": "cmo5U",
+   "code": "OAU",
+   "residue": "OAU",
+   "type": "base",
+   "mod08": "OAU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "O5U"
+   ]
+  },
+  {
+   "name": "5-methoxycarbonylmethyluridine",
+   "short": "mcm5U",
+   "code": "OCU",
+   "residue": "OCU",
+   "type": "base",
+   "mod08": "OCU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MCU"
+   ]
+  },
+  {
+   "name": "uridine 5-oxyacetic acid methyl ester",
+   "short": "mcmo5U",
+   "code": "OEU",
+   "residue": "OEU",
+   "type": "base",
+   "mod08": "OEU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "OMU"
+   ]
+  },
+  {
+   "name": "5-methoxyuridine",
+   "short": "mo5U",
+   "code": "OMU",
+   "residue": "OMU",
+   "type": "base",
+   "mod08": "OMU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MOU"
+   ]
+  },
+  {
+   "name": "5-aminomethyl-2-thiouridine",
+   "short": "nm5s2U",
+   "code": "SAU",
+   "residue": "SAU",
+   "type": "base",
+   "mod08": "SAU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "NSU"
+   ]
+  },
+  {
+   "name": "5-carboxymethylaminomethyl-2-thiouridine",
+   "short": "cmnm5s2U",
+   "code": "SCU",
+   "residue": "SCU",
+   "type": "base",
+   "mod08": "SCU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CNU"
+   ]
+  },
+  {
+   "name": "5-methoxycarbonylmethyl-2-thiouridine",
+   "short": "mcm5s2U",
+   "code": "SMU",
+   "residue": "SMU",
+   "type": "base",
+   "mod08": "SMU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MMU"
+   ]
+  },
+  {
+   "name": "5-taurinomethyl-2-thiouridine",
+   "short": "tm5s2U",
+   "code": "STU",
+   "residue": "STU",
+   "type": "base",
+   "mod08": "STU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "TSU"
+   ]
+  },
+  {
+   "name": "2-geranylthiouridine",
+   "short": "ges2U",
+   "code": "G2U",
+   "residue": "G2U",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "GSU"
+   ]
+  },
+  {
+   "name": "2'-O-methyluridine 5-oxyacetic acid methyl ester",
+   "short": "mcmo5Um",
+   "code": "CMO",
+   "residue": "CMO",
+   "type": "base+sugar",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "OMU"
+   ]
+  },
+  {
+   "name": "3-(3-amino-3-carboxypropyl)-5,6-dihydrouridine",
+   "short": "acp3D",
+   "code": "DHP",
+   "residue": "DHP",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "NCD"
+   ]
+  },
+  {
+   "name": "3-(3-amino-3-carboxypropyl)pseudouridine",
+   "short": "acp3Y",
+   "code": "ACP",
+   "residue": "ACP",
+   "type": "sugar/base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "C3Y"
+   ]
+  },
+  {
+   "name": "5-aminomethyl-2-geranylthiouridine",
+   "short": "",
+   "code": "AMG",
+   "residue": "AMG",
+   "type": "",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "NGU"
+   ]
+  },
+  {
+   "name": "5-aminomethyluridine",
+   "short": "inm5s2U",
+   "code": "AMU",
+   "residue": "AMU",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "N5U"
+   ]
+  },
+  {
+   "name": "5-carbamoylhydroxymethyluridine",
+   "short": "inm5U",
+   "code": "CAU",
+   "residue": "CAU",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "HOU"
+   ]
+  },
+  {
+   "name": "5-carbamoylmethyl-2-thiouridine",
+   "short": "nm5ges2U",
+   "code": "CM2",
+   "residue": "CM2",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "NMU"
+   ]
+  },
+  {
+   "name": "5-carboxymethyl-2-thiouridine",
+   "short": "nm5se2U",
+   "code": "U2S",
+   "residue": "U2S",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CSU"
+   ]
+  },
+  {
+   "name": "5-carboxymethylaminomethyl-2-geranylthiouridine",
+   "short": "nm5U",
+   "code": "CMG",
+   "residue": "CMG",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CGU"
+   ]
+  },
+  {
+   "name": "5-cyanomethyluridine",
+   "short": "nchm5U",
+   "code": "CNU",
+   "residue": "CNU",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "5CU"
+   ]
+  },
+  {
+   "name": "5-methylaminomethyl-2-geranylthiouridine",
+   "short": "ncm5s2U",
+   "code": "PSI",
+   "residue": "PSI",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MGU"
+   ]
+  },
+  {
+   "name": "pseudouridine",
+   "short": "Y",
+   "code": "PSU",
+   "residue": "PSU",
+   "type": "sugar/base",
+   "mod08": "PSU",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "PUU"
+   ]
+  },
+  {
+   "name": "1-methyl-3-(3-amino-3-carboxypropyl)pseudouridine",
+   "short": "m1acp3Y",
+   "code": "13P",
+   "residue": "13P",
+   "type": "sugar/base",
+   "mod08": "13P",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "MCY"
+   ]
+  },
+  {
+   "name": "1-methylpseudouridine",
+   "short": "m1Y",
+   "code": "1MP",
+   "residue": "1MP",
+   "type": "sugar/base",
+   "mod08": "1MP",
+   "mod08_alternate": "SUR",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M1Y"
+   ]
+  },
+  {
+   "name": "3-methylpseudouridine",
+   "short": "m3Y",
+   "code": "3MP",
+   "residue": "3MP",
+   "type": "sugar/base",
+   "mod08": "3MP",
+   "mod08_alternate": "CMU",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M3Y"
+   ]
+  },
+  {
+   "name": "2'-O-methylpseudouridine",
+   "short": "U",
+   "code": "MRP",
+   "residue": "MRP",
+   "type": "base",
+   "mod08": "MRP",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "PUU"
+   ]
+  },
+  {
+   "name": "inosine",
+   "short": "",
+   "code": "INO",
+   "residue": "INO",
+   "type": "",
+   "mod08": "INO",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "BII"
+   ]
+  },
+  {
+   "name": "1-methylinosine",
+   "short": "",
+   "code": "1MI",
+   "residue": "1MI",
+   "type": "",
+   "mod08": "1MI",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "M1I"
+   ]
+  },
+  {
+   "name": "1,2'-O-dimethylinosine",
+   "short": "",
+   "code": "MMI",
+   "residue": "MMI",
+   "type": "",
+   "mod08": "MMI",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "M1I"
+   ]
+  },
+  {
+   "name": "2'-O-methylinosine",
+   "short": "",
+   "code": "MRI",
+   "residue": "MRI",
+   "type": "",
+   "mod08": "MRI",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "BII"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "adenosine",
+   "short": "A",
+   "code": "RPA",
+   "residue": "",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "AAA"
+   ],
+   "reason": "not modXNA fragments: AAA"
+  },
+  {
+   "name": "cytidine",
+   "short": "C",
+   "code": "RPC",
+   "residue": "",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "CCC"
+   ],
+   "reason": "not modXNA fragments: CCC"
+  },
+  {
+   "name": "guanosine",
+   "short": "G",
+   "code": "RPG",
+   "residue": "",
+   "type": "base",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "GGG"
+   ],
+   "reason": "not modXNA fragments: GGG"
+  },
+  {
+   "name": "5-(carboxyhydroxymethyl)-2'-O-methyluridine methyl ester",
+   "short": "mchm5Um",
+   "code": "MCH",
+   "residue": "",
+   "type": "base+sugar",
+   "mod08": "",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "5CS"
+   ],
+   "reason": "not modXNA fragments: 5CS"
+  }
+ ],
+ "problems": [
+  "MRP (2'-O-methylpseudouridine): short name 'U' is a canonical letter",
+  "2RA (2'-O-ribosylphosphate adenosine): no short name",
+  "6TA (N6-threonylcarbamoyladenosine): no short name",
+  "MRA (2'-O-methyladenosine): no short name",
+  "MRC (2'-O-methylcitidine): no short name",
+  "2RG (2'-O-ribosylphosphate guanosine): no short name",
+  "MRG (2'-O-methylguanosine): no short name",
+  "IAU (5-(isopentenylaminomethyl)uridine): no short name",
+  "ISU (5-(isopentenylaminomethyl)-2-thiouridine): no short name",
+  "MIU (5-(isopentenylaminomethyl)-2'-O-methyluridine): no short name",
+  "MRU (2'-O-methylpseudouridine): no short name",
+  "AMG (5-aminomethyl-2-geranylthiouridine): no short name",
+  "INO (inosine): no short name",
+  "1MI (1-methylinosine): no short name",
+  "MMI (1,2'-O-dimethylinosine): no short name",
+  "MRI (2'-O-methylinosine): no short name",
+  "2RA (2'-O-ribosylphosphate adenosine): no residue name",
+  "DMA (N6,N6-dimethyladenosine): no residue name",
+  "MTA (N6,N6,2'-O-trimethyladenosine): no residue name",
+  "K2C (2-lysidine): no residue name",
+  "MTC (N4,N4,2'-O-trimethylcytidine): no residue name",
+  "M2C (N4,N4-dimethylcytidine): no residue name",
+  "2RG (2'-O-ribosylphosphate guanosine): no residue name",
+  "DMG (N2,N2-dimethylguanosine): no residue name",
+  "M1G (1,2'-O-dimethylguanosine): no residue name",
+  "MTG (N2,N2,2'-O-trimethylguanosine): no residue name",
+  "N2G (N2,N2,7-trimethylguanosine): no residue name",
+  "ISU (5-(isopentenylaminomethyl)-2-thiouridine): no residue name",
+  "M3U (3,2'-O-dimethyluridine): no residue name",
+  "RPA (adenosine): no residue name",
+  "RPC (cytidine): no residue name",
+  "RPG (guanosine): no residue name",
+  "MCH (5-(carboxyhydroxymethyl)-2'-O-methyluridine methyl ester): no residue name",
+  "IUS is in 'list' but not in MasterList.csv",
+  "KC2 is in 'list' but not in MasterList.csv",
+  "MG1 is in 'list' but not in MasterList.csv",
+  "MU3 is in 'list' but not in MasterList.csv",
+  "ISU is in MasterList.csv but not in 'list'",
+  "K2C is in MasterList.csv but not in 'list'",
+  "M1G is in MasterList.csv but not in 'list'",
+  "M3U is in MasterList.csv but not in 'list'",
+  "modification types written in different ways: '' (15), 'base' (104), 'base+sugar' (20), 'sugar/base' (5)"
+ ]
+}

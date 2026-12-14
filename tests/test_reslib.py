@@ -37,9 +37,9 @@ def test_index_complete_and_charged(rl):
     import sys
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from build_residue_library import curated
-    # the web app serves the curated set: what the language writes without explicit blocks
-    # (tools/build_residue_library.py --set extended can add every catalogue fragment)
-    assert set(rl.residues) == {"-".join(j) for j in curated()}
+    # the curated set (what the language writes without explicit blocks) is always there;
+    # --set extended adds every catalogue fragment and the natural modifications that build
+    assert {"-".join(j) for j in curated()} <= set(rl.residues)
     assert all(isinstance(v, str) and v for v in rl.index.get("unavailable", {}).values())
     assert not set(rl.residues) & set(rl.index.get("unavailable", {}))
     for key, r in rl.residues.items():

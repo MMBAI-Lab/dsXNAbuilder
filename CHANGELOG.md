@@ -6,6 +6,21 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+### Added
+- The residue library grows from 244 to 1522 residues, each checked in a duplex with tleap and
+  sander: every modXNA fragment that builds with canonical partners (188 of 228 bases, 19 of 40
+  sugars, 11 of 31 backbones) and 123 naturally occurring RNA modifications from mod26, the
+  update of mod08 (pseudouridine, N6-threonylcarbamoyladenosine, 5-taurinomethyluridine, …).
+  They are written as explicit triplets, `{BACKBONE/SUGAR/BASE:LETTER}`.
+- `data/natural_modifications.json` and `tools/build_natural_mods.py`: name, MODOMICS short
+  name, residue code and modXNA triplet of each mod26 modification, with the commit and sha256
+  of its table.
+
+### Changed
+- modXNA updated to the current main branch (8dda0a4): `frcmod.modxna` gains parameters (among
+  them CT–P–OS of the methylphosphonates), several fragments have new atom names, and the
+  2′-O-ribosylphosphate sugar (2RP) is new. The 244 previous residues are unchanged.
+
 ### Fixed
 - Base atoms of a modXNA residue are matched to the scaffold base by their bonds from the
   glycosidic atom, not by name. Pseudouridine (modXNA fragment PUU, uracil names, attached

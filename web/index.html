@@ -321,10 +321,11 @@
       each strand has a 5′-OH.</p>
 
       <h2>Modified nucleotides (modXNA)</h2>
-      <p>Modified nucleotides come from a library of 244 residues prebuilt with
+      <p>Modified nucleotides come from a library of 1522 residues prebuilt with
       <a href="https://github.com/modxna/modxna">modxna.sh</a> (modXNA 1.9.3, current cpptraj and
-      AmberTools 26), so no parametrization runs in your browser. Every combination of these pieces
-      is prebuilt; the <b>modXNA library</b> tab composes them by clicking:</p>
+      AmberTools 26), so no parametrization runs in your browser. Every residue was built in a
+      duplex with tleap and minimized with sander before it was added. Every combination of these
+      pieces is prebuilt; the <b>modXNA library</b> tab composes them by clicking:</p>
       <table>
         <thead><tr><th>part</th><th>available</th></tr></thead>
         <tbody>
@@ -335,6 +336,16 @@
           <tr><td>ends</td><td>5′-OH and 3′-OH terminal versions of all of them</td></tr>
         </tbody>
       </table>
+      <p>The rest of the library is written as an explicit triplet,
+      <code>{BACKBONE/SUGAR/BASE:LETTER}</code>, where the letter is the base it pairs as:</p>
+      <ul>
+        <li>every other modXNA fragment that builds, with canonical partners (188 of the 228 bases,
+          19 of the 40 sugars and 11 of the 31 backbones), at all three positions;</li>
+        <li>123 naturally occurring RNA modifications from
+          <a href="https://github.com/cbergonzo/mod26">mod26</a>, the update of the mod08 force
+          field, such as pseudouridine (<code>{RPO/RC3/PUU:U}</code>), its 2′-O-methyl form and
+          N6-threonylcarbamoyladenosine.</li>
+      </ul>
       <p><b>Residue names.</b> Each distinct modified residue is named X01, X02, … in the PDB
       (Y01 after X99); after a build, the <b>Residue names</b> table under the structure lets you
       choose other names (one to three letters or digits, not a standard residue name). The names

@@ -30,14 +30,20 @@ package works from the command line, for scripting and for batches of up to 500 
   - sequence-specific models (Z-DNA, D-DNA, poly(dA)·poly(dT) forms, …) keep their
     backbone, and bases are swapped in the standard reference frame. Warnings report when a
     sequence breaks the model's purine/pyrimidine or syn/anti pattern.
-- **Modified nucleotides.** 244 modXNA residues are prebuilt with `modxna.sh`:
+- **Modified nucleotides.** 1522 modXNA residues are prebuilt with `modxna.sh`, each one
+  checked in a duplex with tleap and sander. Every combination of these is prebuilt, and the
+  web app's **modXNA library** tab composes them by clicking:
   - sugars: 2′-deoxyribose, ribose, 2′-OMe, 2′-F, 2′-MOE and LNA;
   - bases: A, C, G, T, U and 5mC on each sugar;
   - linkages: phosphodiester and the two phosphorothioates;
   - internal, 5′-terminal and 3′-terminal versions of each.
 
-  Every combination of them is prebuilt, and the web app's **modXNA library** tab composes
-  them by clicking. Modified residues are named X01, X02, … unless the user names them
+  The rest are written as an explicit triplet `{BACKBONE/SUGAR/BASE:LETTER}`:
+  - every other modXNA fragment that builds, with canonical partners (188 of 228 bases, 19 of
+    40 sugars, 11 of 31 backbones);
+  - 123 naturally occurring RNA modifications from
+    [mod26](https://github.com/cbergonzo/mod26), the update of mod08, such as pseudouridine
+    (`{RPO/RC3/PUU:U}`). Modified residues are named X01, X02, … unless the user names them
   (`--name KEY=NAME` on the command line).
 
   They are *transplanted* onto the fiber scaffold. Shared atoms keep the fiber coordinates,
@@ -159,6 +165,7 @@ format. `tools/smoke_tleap.py` runs every library residue through tleap and sand
 | `tools/smoke_tleap.py` | runs tleap (and sander) on every library residue and on random modified duplexes |
 | `tools/build_data.py`, `tools/amber_residue_names.py`, `tools/build_catalog.py` | regenerate the JSON tables |
 | `tools/fetch_catalog_names.py` | fragment names and notes from the modXNA catalogue page → `data/modxna_names.json` |
+| `tools/build_natural_mods.py` | the natural RNA modifications of mod26 (name, MODOMICS short name, residue code, modXNA triplet) → `data/natural_modifications.json` |
 
 ### Rebuilding everything
 
@@ -167,8 +174,11 @@ python tools/fetch_3dna.py
 python tools/derive_fiber_models.py
 tools/update_cpptraj.sh                       # AMBERHOME=/opt/amber26 by default
 git clone https://github.com/modxna/modxna external/modxna
-python tools/build_residue_library.py --jobs 8
-python tools/smoke_tleap.py                   # 260 systems with AmberTools
+git clone https://github.com/cbergonzo/mod26 external/mod26
+python tools/build_catalog.py --modxna external/modxna
+python tools/build_natural_mods.py --mod26 external/mod26
+python tools/build_residue_library.py --set extended --jobs 8
+python tools/smoke_tleap.py --prune           # tleap and sander on every residue in a duplex
 python -m pytest -q
 scripts/build_web.sh && python scripts/serve.py   # http://localhost:8766/
 python scripts/e2e.py                          # headless Firefox

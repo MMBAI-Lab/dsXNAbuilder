@@ -24,7 +24,8 @@ def test_pieces(table):
     assert [s["prefix"] for s in table["sugars"]] == ["d", "r", "m", "f", "e", "+"]
     assert [b["write"] for b in table["bases"]] == ["A", "C", "G", "T", "U", "C^5mC"]
     assert [lk["write"] for lk in table["linkages"]] == ["", "*1", "*2"]
-    assert table["n_residues"] == 244
+    with open(os.path.join(ROOT, "data", "residue_index.json")) as fh:
+        assert table["n_residues"] == len(json.load(fh)["residues"]) >= 244
 
 
 def test_every_combination_offered_is_prebuilt_and_parses(table, catalog, aliases):
