@@ -75,6 +75,7 @@
               <tr><td><code>*  *1  *2</code></td><td>phosphorothioate before the next residue (*1 keeps OP2, *2 keeps OP1)</td></tr>
               <tr><td><code>C^5mC</code></td><td>modified base (modXNA code or alias)</td></tr>
               <tr><td><code>{PS1/MOE/RUU}</code></td><td>explicit backbone/sugar/base triplet from the residue library</td></tr>
+              <tr><td><code>[m1A]</code></td><td>natural RNA modification by its MODOMICS name or residue code (<code>[Y]</code> pseudouridine, <code>[m5Cm]</code>, <code>[1MA]</code>)</td></tr>
               <tr><td><code>-</code></td><td>at the ends of a line: no nucleotide (overhang); between nucleotides: abasic site</td></tr>
             </tbody>
           </table>
@@ -249,6 +250,39 @@
       </div>
 
       <div class="flowtable"><table id="piecetable"></table></div>
+
+      <h2>All prebuilt residues</h2>
+      <p>Pick a backbone, a sugar and a base: the other columns keep only what has been prebuilt
+      with your choice (internal and at both ends of a strand), so any residue you can complete
+      here builds. A natural modification is written by its name, anything else as an explicit
+      triplet.</p>
+      <div class="panel selector" id="selector">
+        <div class="scols">
+          <div class="scol"><div class="clabel">Backbone</div><div class="slist" id="s-backbone"></div></div>
+          <div class="scol"><div class="clabel">Sugar</div><div class="slist" id="s-sugar"></div></div>
+          <div class="scol"><div class="clabel">Base</div>
+            <input type="search" id="s-search" placeholder="search bases: code or name" aria-label="search bases" spellcheck="false">
+            <div class="slist" id="s-base"></div></div>
+        </div>
+        <div class="cresult">
+          <div class="cwrite"><span class="pos">write</span><code id="s-code"></code></div>
+          <div class="cinfo" id="s-info"></div>
+          <div class="actions tight">
+            <button class="btn small" id="s-top" type="button" disabled>Add to strand 1</button>
+            <button class="btn small" id="s-bottom" type="button" disabled>Add to strand 2</button>
+            <button class="btn small ghost" id="s-clear" type="button">Clear</button>
+          </div>
+          <p class="hint">An explicit triplet carries its own backbone, so it is written the same in
+          both strands; a linkage before a name replaces its phosphodiester.</p>
+        </div>
+      </div>
+
+      <h2>Natural RNA modifications</h2>
+      <p>From <a href="https://github.com/cbergonzo/mod26" target="_blank" rel="noopener">mod26</a>,
+      the update of the mod08 force field for the naturally occurring modified nucleosides (Aduri
+      et al. 2007), assembled with modXNA. Click one to select it above.</p>
+      <input type="search" id="n-search" placeholder="search: name, MODOMICS name or code" aria-label="search natural modifications" spellcheck="false">
+      <div class="flowtable"><table id="naturaltable"></table></div>
       <p class="hint" id="libsource"></p>
     </div>
   </section>
@@ -313,6 +347,7 @@
           <tr><td><code>*</code>, <code>*1</code>, <code>*2</code></td><td>phosphorothioate linkage. modXNA PS1 retains OP2, PS2 retains OP1; their absolute Rp/Sp labels are not yet confirmed, so <code>*</code> alone uses PS1 and warns</td></tr>
           <tr><td><code>^5mC</code></td><td>base modification (alias or modXNA base code)</td></tr>
           <tr><td><code>{PS2/MOE/M5C}</code></td><td>explicit modXNA backbone/sugar/base triplet (from the residue library); add <code>:C</code> for bases whose pairing letter is not tabulated</td></tr>
+          <tr><td><code>[m1A]</code></td><td>a naturally occurring RNA modification (mod26) by its MODOMICS short name or its residue code: <code>[m1A]</code> or <code>[1MA]</code>, <code>[Y]</code> (or <code>[Ψ]</code>) for pseudouridine, <code>[m5Cm]</code> for 5,2′-O-dimethylcytidine. The name sets sugar, base and backbone; a linkage written before it replaces the backbone. The <b>modXNA library</b> tab lists them all</td></tr>
         </tbody>
       </table>
       <p>In modXNA the backbone fragment of a nucleotide is its 5′ phosphate, so a linkage symbol
@@ -336,15 +371,17 @@
           <tr><td>ends</td><td>5′-OH and 3′-OH terminal versions of all of them</td></tr>
         </tbody>
       </table>
-      <p>The rest of the library is written as an explicit triplet,
-      <code>{BACKBONE/SUGAR/BASE:LETTER}</code>, where the letter is the base it pairs as:</p>
+      <p>The rest of the library is picked in the residue selector of the <b>modXNA library</b> tab,
+      or written directly: a natural modification by name (<code>[m1A]</code>), anything else as an
+      explicit triplet <code>{BACKBONE/SUGAR/BASE:LETTER}</code>, where the letter, the base it
+      pairs as, is needed only when the pairing table does not have the base. It holds:</p>
       <ul>
         <li>every other modXNA fragment that builds, with canonical partners (188 of the 228 bases,
           19 of the 40 sugars and 11 of the 31 backbones), at all three positions;</li>
-        <li>123 naturally occurring RNA modifications from
+        <li>121 naturally occurring RNA modifications from
           <a href="https://github.com/cbergonzo/mod26">mod26</a>, the update of the mod08 force
-          field, such as pseudouridine (<code>{RPO/RC3/PUU:U}</code>), its 2′-O-methyl form and
-          N6-threonylcarbamoyladenosine.</li>
+          field, such as pseudouridine (<code>[Y]</code>), 1-methyladenosine (<code>[m1A]</code>)
+          and N6-isopentenyladenosine (<code>[i6A]</code>), written by name.</li>
       </ul>
       <p><b>Residue names.</b> Each distinct modified residue is named X01, X02, … in the PDB
       (Y01 after X99); after a build, the <b>Residue names</b> table under the structure lets you

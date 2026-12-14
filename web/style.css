@@ -271,6 +271,26 @@ details.advanced .btn { margin-top: 4px; }
 .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
 .chip-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cresult { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
+/* residue selector: three columns of fragments; what cannot complete a prebuilt residue
+   with the current choice is disabled */
+.selector .scols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.selector .clabel { font: 600 12px var(--sans); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); margin-bottom: 4px; }
+.selector .slist { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto;
+  padding-right: 2px; }
+.selector .sitem { text-align: left; font: 13px var(--sans); padding: 3px 8px; min-width: 0; }
+.selector .sitem b { font: 600 12px var(--mono); margin-right: 4px; }
+.selector .sitem:disabled { opacity: .35; cursor: not-allowed; }
+.selector .sitem:disabled:hover { border-color: var(--border); color: inherit; }
+.selector input[type="search"], #n-search { width: 100%; box-sizing: border-box; margin-bottom: 4px;
+  font: 13px var(--sans); padding: 4px 8px; }
+#naturaltable tbody tr { cursor: pointer; }
+#naturaltable tbody tr:hover td { color: var(--accent); }
+#naturaltable tr.on td { color: var(--accent); font-weight: 600; }
+@media (max-width: 700px) {
+  .selector .scols { grid-template-columns: minmax(0, 1fr); }
+  .selector .slist { max-height: 180px; }
+}
 .cwrite { margin: 2px 0; }
 .cwrite .pos { display: inline-block; min-width: 10em; font-size: 12px; color: var(--muted); }
 .cwrite code { font: 600 17px var(--mono); color: var(--accent); }

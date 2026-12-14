@@ -46,3 +46,23 @@ def test_every_combination_offered_is_prebuilt_and_parses(table, catalog, aliase
         # strand 2 is typed 3'->5': the linkage goes after the nucleotide
         dup = parse_duplex("CGC", f"dG{nt}{link['write']}dG", catalog, aliases, ("DNA", "DNA"))
         assert dup.bottom.residues[1].backbone in link["codes"], (nt, link)
+
+
+def test_selector_offers_only_prebuilt_residues(table, catalog, aliases):
+    """Every triplet of the residue selector is prebuilt internal and at both ends, and what
+    the selector writes for it parses back to that triplet; natural modifications are
+    written by name."""
+    with open(os.path.join(ROOT, "data", "residue_index.json")) as fh:
+        prebuilt = set(json.load(fh)["residues"])
+    assert len(table["triplets"]) > 400 and len(table["natural"]) > 100
+    for x in table["triplets"]:
+        bb, sugar, base = x["t"]
+        for key in (f"{bb}-{sugar}-{base}-int", f"{bb}-{sugar}-{base}-3cap",
+                    f"5PO-{sugar}-{base}-5cap"):
+            assert key in prebuilt, (x, key)
+        dup = parse_duplex(f"dG{x['write']}dG", "CAC", catalog, aliases, ("DNA", "DNA"))
+        assert dup.top.residues[1].triplet() == (bb, sugar, base), x
+        assert x["write"].startswith("[") == bool(x["natural"])
+    listed = {c for m in table["fragments"].values() for c in (f["code"] for f in m)}
+    assert listed == {c for x in table["triplets"] for c in x["t"]}
+    assert {tuple(n["t"]) for n in table["natural"]} <= {tuple(x["t"]) for x in table["triplets"]}

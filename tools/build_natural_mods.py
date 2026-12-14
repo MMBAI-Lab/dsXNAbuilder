@@ -32,6 +32,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, ROOT)
 
 from dsxnabuilder.catalog import Catalog  # noqa: E402
+from dsxnabuilder.fragments import fragment_names  # noqa: E402
 
 CANONICAL_LETTERS = {"A", "C", "G", "T", "U"}
 
@@ -53,7 +54,7 @@ def commit_of(mod26: str) -> str:
         return "unknown"
 
 
-def convert(rows, catalog: Catalog, listed: set):
+def convert(rows, catalog: Catalog, listed: set, base_names: dict):
     entries, excluded, problems = [], [], []
     for r in rows:
         triplet = [r["Backbone"], r["Sugar"], r["Base"]]
@@ -66,6 +67,24 @@ def convert(rows, catalog: Catalog, listed: set):
             excluded.append({**entry, "reason": f"not modXNA fragments: {', '.join(missing)}"})
             continue
         entries.append(entry)
+    # two rows with one triplet would build the same residue under two names: keep the one
+    # the modXNA catalogue names its base after (or the first, if they are the same thing)
+    by_triplet: dict = {}
+    for e in entries:
+        by_triplet.setdefault(tuple(e["triplet"]), []).append(e)
+    for t, es in by_triplet.items():
+        if len(es) < 2:
+            continue
+        base = base_names.get(t[2], "").lower()
+        keep = next((e for e in es if e["name"].lower() == base), es[0])
+        for e in es:
+            if e is not keep:
+                entries.remove(e)
+                excluded.append({**e, "reason": f"same modXNA triplet {'/'.join(t)} as {keep['code']} "
+                                                f"({keep['name']}); modXNA names base {t[2]} "
+                                                f"'{base_names.get(t[2], t[2])}'"})
+                problems.append(f"{e['code']} ({e['name']}) has the triplet of {keep['code']} "
+                                f"({keep['name']}): left out")
     shorts = Counter(e["short"] for e in entries if e["short"])
     problems += [f"short name {s!r} is used {n} times" for s, n in shorts.items() if n > 1]
     problems += [f"{e['code']} ({e['name']}): short name {e['short']!r} is a canonical letter"
@@ -92,7 +111,7 @@ def main(argv=None) -> int:
     rows, sha = read_rows(a.mod26)
     list_path = os.path.join(a.mod26, "list")
     listed = set(open(list_path).read().split()) if os.path.exists(list_path) else set()
-    entries, excluded, problems = convert(rows, Catalog.from_json(), listed)
+    entries, excluded, problems = convert(rows, Catalog.from_json(), listed, fragment_names())
     blob = {"schema": "dsxnabuilder/natural_modifications/1",
             "source": {"repository": "https://github.com/cbergonzo/mod26",
                        "commit": commit_of(a.mod26), "file": "MasterList.csv", "sha256": sha},

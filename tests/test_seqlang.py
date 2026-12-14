@@ -92,3 +92,30 @@ def test_deoxy_u_and_ribo_t_are_not_amber_canonical(catalog, aliases):
     assert not d.top.residues[0].is_canonical
     d = P("r(TA)", "r(AU)", catalog, aliases)
     assert not d.top.residues[0].is_canonical
+
+
+def test_named_natural_modifications(catalog, aliases):
+    """[NAME] takes the MODOMICS short name or the residue code of a mod26 modification;
+    a linkage before it replaces its backbone, as for any nucleotide."""
+    d = P("r(GC)[m1A][1MA][Y][m5Cm]*1[m6Am]r(G)", "CGUUAGUC", catalog, aliases, ("RNA", "RNA"))
+    res = d.top.residues
+    assert [r.triplet() for r in res[2:7]] == [
+        ("RPO", "RC3", "M1A"), ("RPO", "RC3", "M1A"), ("RPO", "RC3", "PUU"),
+        ("RPO", "OME", "M5C"), ("PS1", "OME", "N6A")]
+    assert [r.letter for r in res[2:7]] == ["A", "A", "U", "C", "A"]
+    assert all(r.chem == "RNA" for r in res)
+    assert res[2].token == "[m1A]"
+    # the Greek letter is accepted for pseudouridine; names keep their case
+    d = P("r(GC)[Ψ][PSU]r(G)", "CGAAC", catalog, aliases, ("RNA", "RNA"))
+    assert [r.base for r in d.top.residues[2:4]] == ["PUU", "PUU"]
+
+
+@pytest.mark.parametrize("top, code", [("r(GC)[zz]r(G)", "UNKNOWN_NAME"),
+                                       ("r(GC)[psu]r(G)", "UNKNOWN_NAME"),
+                                       ("r(GC)[m1Ar(G)", "BAD_NAME"),
+                                       ("r(GC)[U]r(G)", "UNKNOWN_NAME")])
+def test_named_errors(catalog, aliases, top, code):
+    """A canonical letter is not a name (mod26 lists one by mistake), nor is an unknown one."""
+    with pytest.raises(SequenceParseError) as e:
+        P(top, "CGAC", catalog, aliases, ("RNA", "RNA"))
+    assert e.value.issue.code == code

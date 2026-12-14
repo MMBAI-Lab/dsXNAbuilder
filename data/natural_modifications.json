@@ -134,20 +134,6 @@
    ]
   },
   {
-   "name": "N6-threonylcarbamoyladenosine",
-   "short": "",
-   "code": "6TA",
-   "residue": "6TA",
-   "type": "",
-   "mod08": "6TA",
-   "mod08_alternate": "",
-   "triplet": [
-    "RPO",
-    "RC3",
-    "T6A"
-   ]
-  },
-  {
    "name": "N6,N6-dimethyladenosine",
    "short": "m6,6A",
    "code": "DMA",
@@ -1898,20 +1884,6 @@
    ]
   },
   {
-   "name": "2'-O-methylpseudouridine",
-   "short": "U",
-   "code": "MRP",
-   "residue": "MRP",
-   "type": "base",
-   "mod08": "MRP",
-   "mod08_alternate": "",
-   "triplet": [
-    "RPO",
-    "OME",
-    "PUU"
-   ]
-  },
-  {
    "name": "inosine",
    "short": "",
    "code": "INO",
@@ -2028,12 +2000,42 @@
     "5CS"
    ],
    "reason": "not modXNA fragments: 5CS"
+  },
+  {
+   "name": "N6-threonylcarbamoyladenosine",
+   "short": "",
+   "code": "6TA",
+   "residue": "6TA",
+   "type": "",
+   "mod08": "6TA",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "RC3",
+    "T6A"
+   ],
+   "reason": "same modXNA triplet RPO/RC3/T6A as 66A (N6-methyl-N6-threonylcarbamoyladenosine); modXNA names base T6A 'N6-methyl-N6-threonylcarbamoyladenosine'"
+  },
+  {
+   "name": "2'-O-methylpseudouridine",
+   "short": "U",
+   "code": "MRP",
+   "residue": "MRP",
+   "type": "base",
+   "mod08": "MRP",
+   "mod08_alternate": "",
+   "triplet": [
+    "RPO",
+    "OME",
+    "PUU"
+   ],
+   "reason": "same modXNA triplet RPO/OME/PUU as MRU (2'-O-methylpseudouridine); modXNA names base PUU 'Pseudouridine'"
   }
  ],
  "problems": [
-  "MRP (2'-O-methylpseudouridine): short name 'U' is a canonical letter",
+  "6TA (N6-threonylcarbamoyladenosine) has the triplet of 66A (N6-methyl-N6-threonylcarbamoyladenosine): left out",
+  "MRP (2'-O-methylpseudouridine) has the triplet of MRU (2'-O-methylpseudouridine): left out",
   "2RA (2'-O-ribosylphosphate adenosine): no short name",
-  "6TA (N6-threonylcarbamoyladenosine): no short name",
   "MRA (2'-O-methyladenosine): no short name",
   "MRC (2'-O-methylcitidine): no short name",
   "2RG (2'-O-ribosylphosphate guanosine): no short name",

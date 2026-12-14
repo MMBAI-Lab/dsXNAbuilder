@@ -293,6 +293,31 @@ def main() -> int:
         top = drv.find_element(By.ID, "top").get_attribute("value")
         check(drv.find_element(By.ID, "tab-build").get_attribute("aria-selected") == "true"
               and top.endswith("*1+C^5mC"), "composer: nucleotide added to strand 1")
+
+        # residue selector: choosing pseudouridine leaves only the backbones and sugars it was
+        # prebuilt with; the natural modification table selects a residue by name
+        drv.find_element(By.ID, "tab-library").click()
+        search = drv.find_element(By.ID, "s-search")
+        search.send_keys("PUU")
+        drv.find_element(By.CSS_SELECTOR, '#s-base button[data-code="PUU"]').click()
+        on = [b.get_attribute("data-code") for b in drv.find_elements(By.CSS_SELECTOR, "#s-backbone button:not([disabled])")]
+        sugars = [b.get_attribute("data-code") for b in drv.find_elements(By.CSS_SELECTOR, "#s-sugar button:not([disabled])")]
+        check(set(on) <= {"RPO", "DPO"} and "RPO" in on and {"RC3", "OME"} <= set(sugars),
+              f"selector: pseudouridine leaves backbones {on} and sugars {sugars}")
+        drv.find_element(By.CSS_SELECTOR, '#s-sugar button[data-code="RC3"]').click()
+        drv.find_element(By.CSS_SELECTOR, '#s-backbone button[data-code="RPO"]').click()
+        code = drv.find_element(By.ID, "s-code").text
+        n_nat = len(drv.find_elements(By.CSS_SELECTOR, "#naturaltable tbody tr[data-t]"))
+        check(code == "[Y]" and n_nat > 100 and drv.find_element(By.ID, "s-top").is_enabled(),
+              f"selector: pseudouridine writes {code}; {n_nat} natural modifications listed")
+        drv.find_element(By.ID, "s-clear").click()
+        drv.find_element(By.ID, "n-search").send_keys("m1A")
+        drv.find_element(By.CSS_SELECTOR, '#naturaltable tbody tr[data-t="RPO/RC3/M1A"] td').click()
+        code = drv.find_element(By.ID, "s-code").text
+        drv.find_element(By.ID, "s-bottom").click()
+        bottom = drv.find_element(By.ID, "bottom").get_attribute("value")
+        check(code == "[m1A]" and bottom.endswith("[m1A]"),
+              f"natural table: m1A selected ({code}) and added to strand 2")
         drv.find_element(By.ID, "tab-docs").click()
         shot("docs")
 

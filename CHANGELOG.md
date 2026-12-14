@@ -9,17 +9,31 @@ that built it, and the web app shows it in its footer.
 ### Added
 - The residue library grows from 244 to 1522 residues, each checked in a duplex with tleap and
   sander: every modXNA fragment that builds with canonical partners (188 of 228 bases, 19 of 40
-  sugars, 11 of 31 backbones) and 123 naturally occurring RNA modifications from mod26, the
-  update of mod08 (pseudouridine, N6-threonylcarbamoyladenosine, 5-taurinomethyluridine, …).
-  They are written as explicit triplets, `{BACKBONE/SUGAR/BASE:LETTER}`.
+  sugars, 11 of 31 backbones) and 121 naturally occurring RNA modifications from mod26, the
+  update of mod08 (pseudouridine, 1-methyladenosine, N6-isopentenyladenosine, …).
+- Natural modifications are written by name in brackets: the MODOMICS short name or the
+  residue code (`[m1A]` or `[1MA]`, `[Y]` or `[Ψ]` for pseudouridine, `[m5Cm]`). A linkage
+  before the name replaces its backbone. An unknown name is the error `UNKNOWN_NAME`, an
+  unclosed bracket `BAD_NAME`.
+- Residue selector in the modXNA library tab: backbone, sugar and base columns where a choice
+  disables what cannot complete a prebuilt residue (internal and at both ends), a search over
+  the bases, and a table of the natural modifications. It writes the name of a natural
+  modification and an explicit triplet for anything else.
+- Pairing letters of the 108 bases of the natural modifications in `data/base_pairing.yaml`:
+  the nucleoside each one derives from, by its name in mod26 (inosine pairs as G).
 - `data/natural_modifications.json` and `tools/build_natural_mods.py`: name, MODOMICS short
   name, residue code and modXNA triplet of each mod26 modification, with the commit and sha256
-  of its table.
+  of its table. Rows of the table that share a triplet keep the one the modXNA catalogue names
+  its base after (t6A is left out: the base T6A is N6-methyl-N6-threonylcarbamoyladenosine).
 
 ### Changed
 - modXNA updated to the current main branch (8dda0a4): `frcmod.modxna` gains parameters (among
   them CT–P–OS of the methylphosphonates), several fragments have new atom names, and the
   2′-O-ribosylphosphate sugar (2RP) is new. The 244 previous residues are unchanged.
+- The PDB header names a natural modification before its fragments, for example
+  "5,2′-O-dimethylcytidine (m5Cm): 5-methylcytosine, 2′-O-methylribose, phosphodiester".
+- The web app ships the modXNA catalogue names, so its PDB header describes every residue as
+  the command line does.
 
 ### Fixed
 - Base atoms of a modXNA residue are matched to the scaffold base by their bonds from the

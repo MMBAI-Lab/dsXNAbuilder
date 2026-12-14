@@ -20,8 +20,9 @@ Grammar (one line)
 
     line     := wrap5? item* wrap3?
     item     := residue | linkage | group | '-'
-    residue  := explicit | shorthand
+    residue  := explicit | named | shorthand
     explicit := '{' BB '/' SUGAR '/' BASE (':' LETTER)? '}'   e.g. {PS1/MOE/RUU}
+    named    := '[' NAME ']'                                  e.g. [m1A], [m5Cm], [1MA]
     shorthand:= sugar_prefix? LETTER ('^' BASECODE)?          e.g. +A, mU, dC, C^5mC
     linkage  := '*' | '*1' | '*2' | '*R' | '*S' | '.' | '{' BB '}'
                 ('.' is an explicit phosphodiester)
@@ -33,7 +34,8 @@ Grammar (one line)
 
 Ends are recognized only with the prime, so any other ``-`` is a gap.
 Prefixes, linkages and base suffixes come from ``data/aliases.json``, the
-pairing letters of modified bases from ``data/base_pairing.json``.
+pairing letters of modified bases from ``data/base_pairing.json`` and the
+bracket names from ``data/natural_modifications.json`` (mod26).
 
 Backbone convention
 -------------------
@@ -81,19 +83,43 @@ class AliasTable:
     linkage: Dict[str, str] = field(default_factory=dict)
     unverified: List[str] = field(default_factory=list)
     pairing: Dict[str, str] = field(default_factory=dict)
+    named: Dict[str, dict] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Optional[str] = None) -> "AliasTable":
-        """aliases.json and, from the same directory, base_pairing.json."""
+        """aliases.json and, from the same directory, base_pairing.json and
+        natural_modifications.json (the names written in brackets)."""
         path = path or os.path.join(DATA, "aliases.json")
         with open(path, encoding="utf-8") as fh:
             raw = json.load(fh)
-        with open(os.path.join(os.path.dirname(path), "base_pairing.json"),
-                  encoding="utf-8") as fh:
+        here = os.path.dirname(path)
+        with open(os.path.join(here, "base_pairing.json"), encoding="utf-8") as fh:
             pairing = json.load(fh).get("pairing", {})
+        named = {}
+        nat_path = os.path.join(here, "natural_modifications.json")
+        if os.path.exists(nat_path):
+            with open(nat_path, encoding="utf-8") as fh:
+                named = named_residues(json.load(fh)["entries"])
         return cls(sugar=raw.get("sugar", {}), sugar_chem=raw.get("sugar_chem", {}),
                    base=raw.get("base", {}), linkage=raw.get("linkage", {}),
-                   unverified=raw.get("unverified", []), pairing=dict(pairing))
+                   unverified=raw.get("unverified", []), pairing=dict(pairing), named=named)
+
+
+def named_residues(entries: List[dict]) -> Dict[str, dict]:
+    """Bracket names of the natural modifications: the MODOMICS short name
+    (m1A, m5Cm, Y for pseudouridine) and the residue code (1MA, PSU). Short
+    names that are a canonical letter or are used twice are left out (the code
+    still works)."""
+    shorts = [e["short"] for e in entries if e["short"]]
+    out: Dict[str, dict] = {}
+    for e in entries:
+        if e["code"]:
+            out[e["code"]] = e
+    for e in entries:
+        s = e["short"]
+        if s and s not in ("A", "C", "G", "T", "U") and shorts.count(s) == 1:
+            out[s] = e
+    return out
 
 
 # --------------------------------------------------------------------------
@@ -235,6 +261,8 @@ def _tokenize(body: str, catalog: Catalog, aliases: AliasTable, default_chem: st
                 tok, i = _read_thioate(body, i, aliases, strand, issues)
             elif ch == "{":
                 tok, i = _read_block(body, i, catalog, aliases, chem, strand)
+            elif ch == "[":
+                tok, i = _read_named(body, i, catalog, aliases, strand)
             else:
                 tok, i = _read_shorthand(body, i, catalog, aliases, chem, strand)
             toks.append(tok)
@@ -284,6 +312,32 @@ def _read_block(body: str, i: int, catalog: Catalog, aliases: AliasTable, chem: 
         return _Tok("link", i, mb.group(0), linkage=mb.group("bb")), mb.end()
     raise SequenceParseError(f"malformed {{...}} block at character {i + 1}",
                              "BAD_BLOCK", strand, i, {"char": i + 1})
+
+
+def _read_named(body: str, i: int, catalog: Catalog, aliases: AliasTable,
+                strand: str) -> Tuple[_Tok, int]:
+    """A named residue at ``i``: ``[m1A]``, ``[1MA]``. The name gives sugar, base
+    and backbone; a linkage written before it replaces the backbone, as for any
+    nucleotide."""
+    end = body.find("]", i)
+    if end < 0:
+        raise SequenceParseError(f"'[' without ']' at character {i + 1}", "BAD_NAME",
+                                 strand, i, {"char": i + 1})
+    text = body[i:end + 1]
+    name = body[i + 1:end].strip().replace("Ψ", "Y").replace("ψ", "Y")
+    # exact case: MODOMICS names and residue codes differ only in case at times
+    # ([m7G] is 7-methylguanosine, [M7G] the code of N2,7,2'-O-trimethylguanosine)
+    entry = aliases.named.get(name)
+    if entry is None:
+        raise SequenceParseError(
+            f"unknown residue name {text}: brackets take the MODOMICS name or the residue code "
+            "of a natural modification (the modXNA library tab lists them)",
+            "UNKNOWN_NAME", strand, i, {"name": name})
+    bb, sugar, base = entry["triplet"]
+    chem = "RNA" if sugar in catalog and catalog[sugar].is_ribo_type else "DNA"
+    return _Tok("res", i, text, res=ResidueSpec(
+        backbone=bb, sugar=sugar, base=base, letter=_letter_of(base, aliases, strand, i),
+        chem=chem, token=text)), end + 1
 
 
 def _read_shorthand(body: str, i: int, catalog: Catalog, aliases: AliasTable, chem: str,

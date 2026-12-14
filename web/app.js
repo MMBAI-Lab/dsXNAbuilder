@@ -179,8 +179,9 @@ async function loadLibrary() {
     t.linkages.map((x, i) => `<tr><td class="kind">${i ? '' : 'linkage'}</td><td>${x.write ? `<code>${esc(x.write)}</code>` : 'nothing'}</td><td>${esc(x.name)}</td></tr>`).join('') +
     '</tbody>';
   $('#libsource').textContent = `${t.n_residues} residues prebuilt with modXNA ${t.modxna.version} ` +
-    `(@${(t.modxna.commit || '').slice(0, 7)}). Other modXNA fragments are not prebuilt yet.`;
+    `(@${(t.modxna.commit || '').slice(0, 7)}), each checked in a duplex with tleap and sander.`;
   renderComposer();
+  renderNatural();
 }
 
 // ------------------------------------------------------------------ residue names
@@ -233,8 +234,11 @@ function renderComposer() {
   $('#c-info').textContent = `${p.bases[comp.base].name} · ${p.sugars[comp.sugar].name} · ${p.linkages[comp.link].name}`;
 }
 function insertComposed(which) {
+  insertCode(which, composed(which));
+}
+// write ``code`` at the last caret position of a strand and go back to Build
+function insertCode(which, code) {
   const input = $(which === 'top' ? '#top' : '#bottom');
-  const code = composed(which);
   const at = caret[which] ?? input.value.length;
   input.value = input.value.slice(0, at) + code + input.value.slice(at);
   caret[which] = at + code.length;
@@ -248,6 +252,80 @@ function composerClick(ev) {
   if (!b) return;
   for (const key of ['sugar', 'base', 'link']) if (b.dataset[key] !== undefined) comp[key] = +b.dataset[key];
   renderComposer();
+}
+
+// ------------------------------------------------------------------ residue selector
+// Every backbone/sugar/base triplet prebuilt internal and at both ends. A choice in one
+// column disables the pieces of the others that cannot complete a prebuilt residue with it,
+// so whatever can be completed here builds.
+const MOIETIES = ['backbone', 'sugar', 'base'];
+const sel = { backbone: null, sugar: null, base: null };
+function selFits(t, except) {
+  return MOIETIES.every((m, k) => m === except || !sel[m] || sel[m] === t[k]);
+}
+function selected() {
+  const p = state.pieces;
+  if (!p || !p.triplets || !(sel.backbone && sel.sugar && sel.base)) return null;
+  return p.triplets.find((x) => x.t[0] === sel.backbone && x.t[1] === sel.sugar && x.t[2] === sel.base) || null;
+}
+function fragName(m, code) {
+  const f = state.pieces.fragments[m].find((x) => x.code === code);
+  return f ? f.name : code;
+}
+function renderSelector() {
+  const p = state.pieces;
+  if (!p || !p.triplets) return;
+  const q = $('#s-search').value.trim().toLowerCase();
+  MOIETIES.forEach((m, k) => {
+    const ok = new Set(p.triplets.filter((x) => selFits(x.t, m)).map((x) => x.t[k]));
+    const list = p.fragments[m].filter((f) => m !== 'base' || !q || sel.base === f.code ||
+      f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q));
+    $(`#s-${m}`).innerHTML = list.map((f) => `<button type="button" class="chip-btn sitem" data-m="${m}"
+      data-code="${esc(f.code)}" aria-pressed="${sel[m] === f.code}"${ok.has(f.code) ? '' : ' disabled'}
+      title="${esc(f.code)}: ${esc(f.name)}"><b>${esc(f.code)}</b>${esc(f.name)}</button>`).join('') ||
+      '<span class="hint">no match</span>';
+  });
+  const hit = selected();
+  const n = p.triplets.filter((x) => selFits(x.t, null)).length;
+  const nat = hit && hit.natural ? p.natural.find((x) => x.code === hit.natural) : null;
+  $('#s-code').textContent = hit ? hit.write : '';
+  $('#s-info').textContent = hit
+    ? (nat ? `${nat.name} · ` : '') + MOIETIES.map((m, k) => fragName(m, hit.t[k])).reverse().join(' · ')
+    : `${n} prebuilt residue${n === 1 ? '' : 's'} with this choice; pick one of each`;
+  $('#s-top').disabled = !hit;
+  $('#s-bottom').disabled = !hit;
+  for (const tr of $$('#naturaltable tbody tr')) tr.classList.toggle('on', !!hit && tr.dataset.t === hit.t.join('/'));
+}
+function renderNatural() {
+  const p = state.pieces;
+  if (!p || !p.natural) return;
+  const q = $('#n-search').value.trim().toLowerCase();
+  const rows = p.natural.filter((x) => !q || [x.name, x.short, x.code, x.write].some((s) => (s || '').toLowerCase().includes(q)));
+  $('#naturaltable').innerHTML = '<thead><tr><th>write</th><th>name</th><th>residue</th><th>modXNA triplet</th></tr></thead><tbody>' +
+    rows.map((x) => `<tr data-t="${esc(x.t.join('/'))}"><td><code>${esc(x.write)}</code></td><td>${esc(x.name)}</td>
+      <td><code>${esc(x.code)}</code></td><td><code>${esc(x.t.join('/'))}</code></td></tr>`).join('') +
+    (rows.length ? '' : '<tr><td colspan="4" class="hint">no match</td></tr>') + '</tbody>';
+  renderSelector();
+}
+function selectorClick(ev) {
+  const b = ev.target.closest('button.sitem');
+  if (!b || b.disabled) return;
+  const m = b.dataset.m;
+  sel[m] = sel[m] === b.dataset.code ? null : b.dataset.code;
+  renderSelector();
+}
+function naturalClick(ev) {
+  const tr = ev.target.closest('tbody tr[data-t]');
+  if (!tr) return;
+  tr.dataset.t.split('/').forEach((code, k) => { sel[MOIETIES[k]] = code; });
+  $('#s-search').value = '';
+  renderSelector();
+  $('#selector').scrollIntoView({ block: 'nearest' });
+}
+function clearSelector() {
+  for (const m of MOIETIES) sel[m] = null;
+  $('#s-search').value = '';
+  renderSelector();
 }
 
 // ------------------------------------------------------------------ request
@@ -768,6 +846,11 @@ function resetAll() {
   Object.assign(comp, { sugar: 0, base: 0, link: 0 });
   caret.top = caret.bottom = null;
   renderComposer();
+  if (state.pieces) {
+    $('#n-search').value = '';
+    renderNatural();
+    clearSelector();
+  }
   resetBatch();
   history.replaceState(null, '', location.pathname);
   selectTab('build');
@@ -779,6 +862,13 @@ for (const tab of TABS) $(`#tab-${tab}`).onclick = () => selectTab(tab);
 $('#composer').addEventListener('click', composerClick);
 $('#c-top').onclick = () => insertComposed('top');
 $('#c-bottom').onclick = () => insertComposed('bottom');
+$('#selector').addEventListener('click', selectorClick);
+$('#s-search').addEventListener('input', renderSelector);
+$('#s-clear').onclick = clearSelector;
+$('#s-top').onclick = () => { const hit = selected(); if (hit) insertCode('top', hit.write); };
+$('#s-bottom').onclick = () => { const hit = selected(); if (hit) insertCode('bottom', hit.write); };
+$('#n-search').addEventListener('input', renderNatural);
+$('#naturaltable').addEventListener('click', naturalClick);
 $('#gocompose').onclick = () => selectTab('library');
 $('#applynames').onclick = applyNames;
 $('#resetnames').onclick = () => { state.names = {}; build(); };

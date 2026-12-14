@@ -12,7 +12,9 @@ offline residue-library tools.
 residue library has in every combination: the sugars (prefix letters), the
 bases (letters and C^5mC) and the linkages (phosphodiester, *1, *2), with
 their notation. Every sugar x base x linkage combination is prebuilt,
-internal and at either end, so the tab offers only what can be built.
+internal and at either end, so the tab offers only what can be built. It
+also gives the residue selector every other prebuilt triplet and the natural
+modifications (``selector()``).
 
 The other helpers (catalogue names and base families, the scaffold used to
 try a residue) serve tools/build_residue_library.py, which can also build
@@ -29,6 +31,7 @@ from typing import Dict, List, Optional
 
 from .catalog import BASE_NAMES, CANONICAL
 from .paths import DATA
+from .seqlang import named_residues
 
 # The catalogue page gives some backbones only as a label ("PS1 (S)") and
 # their name in the notes.
@@ -77,7 +80,66 @@ def pieces(data_dir: Optional[str] = None) -> dict:
     return {"sugars": sugars, "bases": bases, "linkages": linkages,
             "n_residues": len(index["residues"]),
             "modxna": {"version": index.get("modxna_version"),
-                       "commit": index.get("modxna_commit")}}
+                       "commit": index.get("modxna_commit")},
+            **selector(index, pairing, d)}
+
+
+def selector(index: dict, pairing: Dict[str, str], data_dir: str) -> dict:
+    """What the residue selector offers: every backbone/sugar/base triplet prebuilt
+    internal and at both ends, with what to write for it, and the natural
+    modifications among them.
+
+    A natural modification is written by name ([m1A]); any other triplet
+    explicitly, with the pairing letter only for bases outside the pairing table:
+    the letter of the scaffold the residue was checked on (its catalogue family,
+    or A/C for other purines/pyrimidines)."""
+    res = index["residues"]
+    try:
+        names = fragment_names(data_dir)
+        families = base_families(data_dir)
+    except OSError:
+        names, families = {}, {}
+    natural: Dict[tuple, dict] = {}
+    nat_path = os.path.join(data_dir, "natural_modifications.json")
+    if os.path.exists(nat_path):
+        entries = _load("natural_modifications.json", data_dir)["entries"]
+        written = {}
+        for name, e in named_residues(entries).items():
+            # the short name when there is one, else the residue code
+            if e["code"] not in written or name != e["code"]:
+                written[e["code"]] = name
+        for e in entries:
+            natural.setdefault(tuple(e["triplet"]), {**e, "write": f"[{written[e['code']]}]"})
+    catalog = _load("modxna_catalog.json", data_dir)
+    purine = {f["code"]: f.get("base_class") == "purine" for f in catalog["fragments"]
+              if f["moiety"] == "base"}
+    triplets, codes = [], {"backbone": set(), "sugar": set(), "base": set()}
+    for v in res.values():
+        bb, sugar, base = v["triplet"]
+        if v["cap"] != "int" or f"{bb}-{sugar}-{base}-3cap" not in res \
+                or f"5PO-{sugar}-{base}-5cap" not in res:
+            continue
+        nat = natural.get((bb, sugar, base))
+        if nat:
+            write = nat["write"]
+        elif base in pairing:
+            write = f"{{{bb}/{sugar}/{base}}}"
+        else:
+            letter = families.get(base)
+            if letter not in ("A", "C", "G", "T", "U"):
+                letter = "A" if purine.get(base) else "C"
+            write = f"{{{bb}/{sugar}/{base}:{letter}}}"
+        triplets.append({"t": [bb, sugar, base], "write": write,
+                         "natural": nat["code"] if nat else None})
+        for moiety, code in zip(("backbone", "sugar", "base"), (bb, sugar, base)):
+            codes[moiety].add(code)
+    triplets.sort(key=lambda x: x["t"])
+    frags = {m: [{"code": c, "name": names.get(c, c)} for c in sorted(cs)]
+             for m, cs in codes.items()}
+    nat_list = [{"write": n["write"], "short": n["short"], "code": n["code"], "name": n["name"],
+                 "t": list(t)} for t, n in sorted(natural.items(), key=lambda kv: kv[1]["name"])
+                if any(x["t"] == list(t) for x in triplets)]
+    return {"triplets": triplets, "fragments": frags, "natural": nat_list}
 
 
 def _display(name: str, notes: List[str]):

@@ -18,6 +18,8 @@ reproduced with any program.
 
 from __future__ import annotations
 
+import json
+import os
 import textwrap
 from typing import Dict, List, Optional
 
@@ -25,6 +27,7 @@ from . import __version__
 from .build import BuildResult
 from .catalog import BACKBONE_NAMES, BASE_NAMES, SUGAR_NAMES
 from .fragments import fragment_names
+from .paths import DATA
 from .structure import format_pdb
 
 PDB_REMARK_WIDTH = 69       # text columns of a "REMARK 999 " record within 80
@@ -45,9 +48,33 @@ def catalogue_name(code: str) -> str:
     return _CATALOGUE_NAMES.get(code, code)
 
 
+_NATURAL: Optional[Dict[tuple, str]] = None
+
+
+def natural_name(triplet) -> Optional[str]:
+    """Name of the natural nucleoside (mod26) with this sugar and base, if any; the
+    backbone is described apart, so PS and phosphodiester residues read alike."""
+    global _NATURAL
+    if _NATURAL is None:
+        _NATURAL = {}
+        path = os.path.join(DATA, "natural_modifications.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                for e in json.load(fh)["entries"]:
+                    label = e["name"] + (f" ({e['short']})" if e["short"] else "")
+                    _NATURAL.setdefault(tuple(e["triplet"][1:]), label)
+    return _NATURAL.get(tuple(triplet[1:]))
+
+
 def describe(triplet, cap: str) -> str:
-    """One-line description of a residue: base, sugar, backbone; chain position."""
+    """One-line description of a residue: base, sugar, backbone; chain position.
+    A natural modification is named first (as in mod26)."""
     bb, sugar, base = triplet
+    natural = natural_name(triplet)
+    if natural:
+        return (f"{natural}: {BASE_NAMES.get(base) or catalogue_name(base)}, "
+                f"{SUGAR_NAMES.get(sugar) or catalogue_name(sugar)}, "
+                f"{BACKBONE_NAMES.get(bb) or catalogue_name(bb)}; {CAP_NAMES.get(cap, cap)}")
     return (f"{BASE_NAMES.get(base) or catalogue_name(base)}, "
             f"{SUGAR_NAMES.get(sugar) or catalogue_name(sugar)}, "
             f"{BACKBONE_NAMES.get(bb) or catalogue_name(bb)}; {CAP_NAMES.get(cap, cap)}")

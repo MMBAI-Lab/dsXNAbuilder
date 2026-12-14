@@ -38,13 +38,16 @@ package works from the command line, for scripting and for batches of up to 500 
   - linkages: phosphodiester and the two phosphorothioates;
   - internal, 5′-terminal and 3′-terminal versions of each.
 
-  The rest are written as an explicit triplet `{BACKBONE/SUGAR/BASE:LETTER}`:
+  The library also holds:
   - every other modXNA fragment that builds, with canonical partners (188 of 228 bases, 19 of
     40 sugars, 11 of 31 backbones);
-  - 123 naturally occurring RNA modifications from
-    [mod26](https://github.com/cbergonzo/mod26), the update of mod08, such as pseudouridine
-    (`{RPO/RC3/PUU:U}`). Modified residues are named X01, X02, … unless the user names them
-  (`--name KEY=NAME` on the command line).
+  - 121 naturally occurring RNA modifications from
+    [mod26](https://github.com/cbergonzo/mod26), the update of mod08, such as pseudouridine.
+
+  They are chosen in the tab's residue selector, which only offers what is prebuilt, or written
+  directly: natural modifications by name (`[m1A]`, `[Y]` for pseudouridine, `[m5Cm]`),
+  anything else as an explicit triplet `{BACKBONE/SUGAR/BASE:LETTER}`. Modified residues are
+  named X01, X02, … unless the user names them (`--name KEY=NAME` on the command line).
 
   They are *transplanted* onto the fiber scaffold. Shared atoms keep the fiber coordinates,
   so the helix and the backbone stay exact; only the modification atoms are placed from
