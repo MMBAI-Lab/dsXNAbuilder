@@ -310,6 +310,8 @@ def main() -> int:
         n_nat = len(drv.find_elements(By.CSS_SELECTOR, "#naturaltable tbody tr[data-t]"))
         check(code == "[Y]" and n_nat > 100 and drv.find_element(By.ID, "s-top").is_enabled(),
               f"selector: pseudouridine writes {code}; {n_nat} natural modifications listed")
+        drv.execute_script("document.getElementById('selector').scrollIntoView()")
+        shot("selector")
         drv.find_element(By.ID, "s-clear").click()
         drv.find_element(By.ID, "n-search").send_keys("m1A")
         drv.find_element(By.CSS_SELECTOR, '#naturaltable tbody tr[data-t="RPO/RC3/M1A"] td').click()

@@ -289,8 +289,10 @@ function renderSelector() {
   const n = p.triplets.filter((x) => selFits(x.t, null)).length;
   const nat = hit && hit.natural ? p.natural.find((x) => x.code === hit.natural) : null;
   $('#s-code').textContent = hit ? hit.write : '';
-  $('#s-info').textContent = hit
-    ? (nat ? `${nat.name} · ` : '') + MOIETIES.map((m, k) => fragName(m, hit.t[k])).reverse().join(' · ')
+  // natural name first, then base, sugar and backbone (once each: the base often has its name)
+  const parts = hit ? [nat && nat.name, ...MOIETIES.map((m, k) => fragName(m, hit.t[k])).reverse()]
+    .filter((x, i, all) => x && all.findIndex((y) => y && y.toLowerCase() === x.toLowerCase()) === i) : [];
+  $('#s-info').textContent = hit ? parts.join(' · ')
     : `${n} prebuilt residue${n === 1 ? '' : 's'} with this choice; pick one of each`;
   $('#s-top').disabled = !hit;
   $('#s-bottom').disabled = !hit;
