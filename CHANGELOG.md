@@ -6,6 +6,8 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### Added
 - The residue library grows from 244 to 1522 residues, each checked in a duplex with tleap and
   sander: every modXNA fragment that builds with canonical partners (188 of 228 bases, 19 of 40
@@ -92,3 +94,5 @@ First public version.
 [0.2.0]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.2.0
 
 [0.2.1]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.2.1
+
+[0.3.0]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.3.0
