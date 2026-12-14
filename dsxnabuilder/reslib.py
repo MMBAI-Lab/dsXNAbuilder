@@ -11,8 +11,10 @@ fiber scaffold.
 Transplant
 ----------
 The scaffold nucleotide sits exactly in its fiber frame. A modXNA residue
-(built and relaxed in isolation by modxna.sh) shares most heavy atoms with it
-by name. The transplant keeps the scaffold coordinates of every shared atom,
+(built and relaxed in isolation by modxna.sh) shares most heavy atoms with it:
+sugar and backbone atoms by name, base atoms by topology from the glycosidic
+atom (see _base_by_topology). The transplant keeps the scaffold coordinates of
+every shared atom,
 so the helical frame and the O3'-P continuity stay exact and the sugar keeps
 the model's pucker; only the atoms unique to the modXNA residue (2'-F, the
 2'-O-methyl or MOE chain, the LNA bridge, 5-methyl, ...) are placed, one by
@@ -60,6 +62,7 @@ from .graph import ring_atoms, within
 from .issues import Issue
 from .offlib import OffUnit, parse_off, rename_unit
 from .paths import DATA, FRCMOD, RESIDUE_DIR
+from .structure import element_of
 
 STRAIN_TOL = 0.15     # A, bond length change where a new atom closes a ring
 GEOMETRY_TOL = 0.30   # A, bond length change that makes a transplant unusable
@@ -69,6 +72,10 @@ CHIRAL_MIN = 0.25     # |u1 . (u2 x u3)| of a tetrahedral centre is ~0.5-0.6; pl
 # backbone and glycosidic atoms (they define the helical frame and O3'-P).
 CORE_ATOMS = {"P", "OP1", "OP2", "O5'", "C5'", "C4'", "O4'", "C3'", "O3'", "C2'", "C1'",
               "N9", "N1"}
+BOND_MAX = 1.75       # A, heavy-atom bonds of the scaffold base, read from its geometry
+SUGAR_ON_C1 = ("O4'", "C2'")     # the neighbours of C1' that are not the base
+ELEMENT_SYMBOL = {1: "H", 5: "B", 6: "C", 7: "N", 8: "O", 9: "F", 14: "Si", 15: "P", 16: "S",
+                  17: "Cl", 34: "Se", 35: "Br", 53: "I"}
 # Ring-closure relaxation (_refine): weights of the 1-2 and 1-3 distance terms,
 # gradient step (A^-1 per unit weight) and number of steps.
 REFINE_W_BOND = 4.0
@@ -237,15 +244,16 @@ def transplant(unit: OffUnit, names: List[str], xyz: np.ndarray
     sugar (L- or alpha-sugars, unlocked rings) or base atoms share names with a
     different ring.
     """
-    sc = dict(zip(names, xyz))
     lib = unit.coords()
     heavy = unit.heavy_atoms()
     hset = set(heavy)
     unb = unit.neighbours()
     nb = {a: [b for b in unb[a] if b in hset] for a in heavy}
     elements = dict(zip(unit.atom_names, unit.elements))
+    sc, glycosidic = _base_by_topology(dict(zip(names, xyz)), nb, elements)
     special = _phosphorus_rule(nb, hset, sc, lib, elements)
-    placed, released = _keep_scaffold(heavy, nb, sc, special)
+    core = CORE_ATOMS | ({glycosidic} if glycosidic else set())
+    placed, released = _keep_scaffold(heavy, nb, sc, special, core)
     _place_on_phosphorus(placed, special, sc, lib)
     new = [a for a in heavy if a not in placed]
     order = _place(new, placed, lib, nb, unit.name)
@@ -266,8 +274,95 @@ def transplant(unit: OffUnit, names: List[str], xyz: np.ndarray
                                 "contacts": _close_contacts(out_names, out_xyz, nb)}
 
 
+def _base_by_topology(sc: Dict[str, np.ndarray], nb: Dict[str, List[str]],
+                      elements: Dict[str, int]) -> Tuple[Dict[str, np.ndarray], Optional[str]]:
+    """The scaffold with its base atoms renamed after the residue atoms they
+    correspond to, and the residue's glycosidic atom (None if not found).
+
+    Base atoms are shared by name as long as the names agree with the bonds.
+    When they do not, they are matched by their bonds from the glycosidic
+    atom: modXNA names pseudouridine (PUU) as uracil but attaches it through
+    C5, so by name its C2, O2 and N1 would sit where uracil has its C2, O2 and
+    N1 and the ring would be bonded to C1' through the wrong atom. Matched by
+    topology, PUU lies on the uracil of the scaffold turned 180 degrees about
+    N3-C6, as pseudouridine does in a duplex, and keeps the Watson-Crick edge.
+    Without a single glycosidic atom on both sides (abasic, acyclic) names
+    are used.
+    """
+    u_gly = _glycosidic(nb)
+    s_atoms = [a for a in sc if element_of(a) != "H"]
+    s_nb = {a: [b for b in s_atoms if b != a and np.linalg.norm(sc[a] - sc[b]) < BOND_MAX]
+            for a in s_atoms}
+    s_gly = _glycosidic(s_nb)
+    if u_gly is None or s_gly is None:
+        return sc, None
+    s_base = [s_gly] + within(s_nb, s_gly, len(s_nb), through=set(s_nb) - {"C1'"})
+    u_base = [u_gly] + within(nb, u_gly, len(nb), through=set(nb) - {"C1'"})
+    if set(SUGAR_ON_C1) & (set(s_base) | set(u_base)):      # base bridged to the sugar
+        return sc, None
+    shared = (set(u_base) & set(s_base)) | {"C1'"}
+    if all((b in nb[a]) == (b in s_nb[a]) for a in shared for b in shared if a < b):
+        return sc, u_gly
+    u_elem = {a: ELEMENT_SYMBOL.get(elements.get(a), "?") for a in u_base}
+    match = _match_base(s_nb, s_base, nb, u_base, u_elem)
+    out = {a: x for a, x in sc.items() if a not in s_base}
+    for s, u in match.items():
+        out[u] = sc[s]
+    return out, u_gly
+
+
+def _glycosidic(nb: Dict[str, List[str]]) -> Optional[str]:
+    """The one base atom bonded to C1', or None."""
+    found = [b for b in nb.get("C1'", []) if b not in SUGAR_ON_C1]
+    return found[0] if len(found) == 1 else None
+
+
+def _match_base(s_nb: Dict[str, List[str]], s_base: List[str], u_nb: Dict[str, List[str]],
+                u_base: List[str], u_elem: Dict[str, str]) -> Dict[str, str]:
+    """Scaffold base atom -> residue base atom, starting from the glycosidic
+    atoms (first in ``s_base`` and ``u_base``): bonds are kept both ways, then
+    as many atoms as possible are matched, of the same element, of the same
+    name (in that order). Ring atoms may change element (C5 of pseudouridine
+    on N1 of uridine); a substituent only matches one of its own element, so
+    the S of a thio base is placed from the residue, not on the scaffold's O.
+    Candidates are tried in name order, so ties always give the same answer."""
+    u_set = set(u_base)
+    s_ring = ring_atoms({a: [b for b in s_nb[a] if b in s_base] for a in s_base})
+    u_ring = ring_atoms({a: [b for b in u_nb[a] if b in u_set] for a in u_base})
+    best: List = [{}, (-1, -1, -1)]
+
+    def score(m: Dict[str, str]) -> Tuple[int, int, int]:
+        return (len(m), sum(element_of(s) == u_elem[u] for s, u in m.items()),
+                sum(s == u for s, u in m.items()))
+
+    def extend(i: int, m: Dict[str, str], used: set) -> None:
+        if i == len(s_base):
+            sc_m = score(m)
+            if sc_m > best[1]:
+                best[0], best[1] = dict(m), sc_m
+            return
+        s = s_base[i]
+        done = [t for t in s_nb[s] if t in m]
+        if done:
+            cands = sorted(u for u in u_nb[m[done[0]]] if u in u_set and u not in used)
+            for u in cands:
+                if element_of(s) != u_elem[u] and not (s in s_ring and u in u_ring):
+                    continue
+                if all((t in s_nb[s]) == (v in u_nb[u]) for t, v in m.items()):
+                    m[s] = u
+                    used.add(u)
+                    extend(i + 1, m, used)
+                    used.discard(u)
+                    del m[s]
+        extend(i + 1, m, used)              # leave s unmatched
+
+    extend(1, {s_base[0]: u_base[0]}, {u_base[0]})
+    return best[0]
+
+
 def _keep_scaffold(heavy: List[str], nb: Dict[str, List[str]], sc: Dict[str, np.ndarray],
-                   special: Dict[str, str]) -> Tuple[Dict[str, np.ndarray], set]:
+                   special: Dict[str, str], core: set = CORE_ATOMS
+                   ) -> Tuple[Dict[str, np.ndarray], set]:
     """The shared atoms at their scaffold coordinates, and the shared
     substituents released for a ring closure (placed again from the residue).
 
@@ -286,7 +381,7 @@ def _keep_scaffold(heavy: List[str], nb: Dict[str, List[str]], sc: Dict[str, np.
         shared_nb = [b for b in nb[a] if b in placed]
         if len(shared_nb) >= 2:
             for b in shared_nb:
-                if b not in CORE_ATOMS:
+                if b not in core:
                     placed.pop(b, None)
                     released.add(b)
     return placed, released

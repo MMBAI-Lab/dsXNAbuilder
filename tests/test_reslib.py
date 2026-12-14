@@ -212,6 +212,31 @@ def test_arabinose_o2_on_its_own_face(msession, rl):
     assert _c2_handedness(built) == _c2_handedness(lib)
 
 
+@pytest.mark.skipif(not os.path.exists(os.path.join(ROOT, "web", "lib", "residues",
+                                                   "RPO-RC3-PUU-int.lib")),
+                    reason="pseudouridine is not in the residue library")
+def test_pseudouridine_pairs_like_uridine(msession):
+    """Pseudouridine is bonded to C1' through C5 and pairs with A through the same
+    edge as uridine: its N3 and O2 where uridine has N3 and O4."""
+    from dsxnabuilder.structure import parse_pdb, residues
+
+    def pair(top):
+        out = msession.build({"top": top, "bottom": "r(CGAGC)", "model": 20})
+        assert out["ok"], out["issues"]
+        res = residues(parse_pdb(out["pdb"]))
+        return ({a.name: np.asarray(a.xyz) for a in res[("A", 3)]},
+                {a.name: np.asarray(a.xyz) for a in res[("B", 3)]})
+
+    u, a_u = pair("r(GCUCG)")
+    psi, a_psi = pair("r(GC){RPO/RC3/PUU:U}r(CG)")
+    assert abs(np.linalg.norm(psi["C5"] - psi["C1'"]) - 1.50) < 0.05
+    assert np.linalg.norm(psi["N1"] - psi["C1'"]) > 2.4
+    for p_atom, u_atom, a_atom in (("N3", "N3", "N1"), ("O2", "O4", "N6")):
+        d_u = np.linalg.norm(u[u_atom] - a_u[a_atom])
+        d_psi = np.linalg.norm(psi[p_atom] - a_psi[a_atom])
+        assert abs(d_psi - d_u) < 0.05, (p_atom, d_psi, d_u)
+
+
 def test_transplant_refuses_what_the_scaffold_cannot_carry(rl, lib):
     """LNA on a C2'-endo scaffold: the bridge would run through O3'."""
     from dsxnabuilder.reslib import transplant

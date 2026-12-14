@@ -7,6 +7,10 @@ that built it, and the web app shows it in its footer.
 ## [Unreleased]
 
 ### Fixed
+- Base atoms of a modXNA residue are matched to the scaffold base by their bonds from the
+  glycosidic atom, not by name. Pseudouridine (modXNA fragment PUU, uracil names, attached
+  through C5) could not be transplanted; it now lies on the scaffold uridine turned about N3–C6
+  and pairs through the same edge. Residues whose names agree with their bonds are unchanged.
 - `tools/build_residue_library.py --set extended` failed since 0.2.0 (`Catalog.by_moiety` had
   been removed); it now also checks the configuration at P on the backbone fragments of the
   modXNA checkout given with `--modxna`, not on those of `external/modxna`.
