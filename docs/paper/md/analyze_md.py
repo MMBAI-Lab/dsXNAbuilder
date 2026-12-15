@@ -84,6 +84,11 @@ run
     hi = {k: i for i, k in enumerate(h)}
     stepvals = {k: np.array([float(r[hi[k]]) for r in steps]) for k in
                 ("Shift", "Slide", "Rise", "Tilt", "Roll", "Twist")}
+    # nastruct writes a row of zeros for a step it could not measure (one of the
+    # two pairs open in that frame). Those rows are not measurements: left in,
+    # they pull every mean towards zero (0.3 deg of twist in the siRNA).
+    broken = np.all(np.vstack(list(stepvals.values())) == 0.0, axis=0)
+    stepvals = {k: np.where(broken, np.nan, v) for k, v in stepvals.items()}
     # nastruct writes one row per pair and frame even when the pair is broken,
     # so occupancy comes from its BP flag and H-bond count, not from row counts.
     hb, bps = read_table(f"{o}/BP.na.dat")
@@ -136,12 +141,15 @@ run
         "hb2_fraction_min_pair": float(min(v["hb2"] for v in occ.values())),
         "pair_occupancy": occ,
         "steps_mean": {k: float(np.nanmean(v)) for k, v in stepvals.items()},
+        "steps_sd": {k: float(np.nanstd(v)) for k, v in stepvals.items()},
+        "steps_unmeasured": int(broken.sum()), "steps_rows": int(len(broken)),
         "north_fraction_by_class": north,
         "pucker_quadrants_by_class": quadrants,
         "resmap": resmap,
     }
     np.savez(f"{o}/series.npz", t=t, rmsd=rmsd,
-             **{f"pucker_{cl}": np.concatenate(arr) for cl, arr in by_class.items()})
+             **{f"pucker_{cl}": np.concatenate(arr) for cl, arr in by_class.items()},
+             **{f"step_{k}": v for k, v in stepvals.items()})
     json.dump(summary, open(f"{o}/summary.json", "w"), indent=1)
     return summary
 

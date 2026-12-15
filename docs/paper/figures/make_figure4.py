@@ -2,12 +2,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """Figure 4: the MD use case (run after docs/paper/md/analyze_md.py)."""
-import json, os, subprocess
+import json, os, subprocess, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
 import numpy as np
+
+sys.path.insert(0, "docs/paper/md")
+from systems import SYSTEMS                           # the duplexes exactly as they were typed
 
 R = "docs/paper/md/results"
 D = "docs/paper/figures"
@@ -71,6 +74,12 @@ def main():
             axc.imshow(mpimg.imread(img))
         axc.axis("off")
         axc.set_title(label, fontsize=7.5)
+        # the two strands as the user types them, under each structure (AM: name the duplexes)
+        req = SYSTEMS[name]
+        for row, strand in enumerate((req["top"], req["bottom"])):
+            axc.text(0.5, -0.015 - 0.055 * row, strand, transform=axc.transAxes, ha="center",
+                     va="top", family="monospace", color="#333333",
+                     fontsize=min(4.4, 4.4 * 46 / len(strand)))
         if k == 0:
             axc.text(-0.2, 1.02, "c", transform=axc.transAxes, fontsize=11, fontweight="bold")
     fig.savefig(f"{D}/figure4.png", bbox_inches="tight"); fig.savefig(f"{D}/figure4.pdf", bbox_inches="tight")
