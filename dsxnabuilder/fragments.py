@@ -46,8 +46,8 @@ SUGARS = [("d", "DC2", f"2{PRIME}-deoxyribose (DNA)"), ("r", "RC3", "ribose (RNA
           ("+", "LNA", f"LNA: ribose with a 2{PRIME}-O,4{PRIME}-C-methylene bridge")]
 BASES = {"A": "adenine", "C": "cytosine", "G": "guanine", "T": "thymine", "U": "uracil"}
 LINKAGES = [("", ["DPO", "RPO"], "phosphodiester"),
-            ("*1", ["PS1"], "phosphorothioate PS1: sulfur on OP1, keeps OP2"),
-            ("*2", ["PS2"], "phosphorothioate PS2: sulfur on OP2, keeps OP1")]
+            ("*1", ["PS1"], "phosphorothioate PS1: sulfur on OP1, keeps OP2 (Sp)"),
+            ("*2", ["PS2"], "phosphorothioate PS2: sulfur on OP2, keeps OP1 (Rp)")]
 
 
 def _load(name: str, data_dir: str) -> dict:

@@ -462,7 +462,16 @@ function renderSummary(out) {
   $('#summary').innerHTML = stat(s.n_bp, 'base pairs') + stat(s.n_atoms, `atoms (${s.n_heavy} heavy)`) +
     stat(`#${s.model}`, `model · ${s.family}`) +
     stat(s.o3p ? `${s.o3p[0].toFixed(2)}–${s.o3p[1].toFixed(2)}` : '–', 'O3′–P (Å)') +
-    stat(s.clashes, 'heavy-atom contacts < 2.2 Å') + (s.n_modified ? stat(s.n_modified, 'modXNA residues') : '');
+    stat(s.clashes, 'heavy-atom contacts < 2.2 Å') + (s.n_modified ? stat(s.n_modified, 'modXNA residues') : '') +
+    psStat(s.ps_config);
+}
+// Phosphorothioate linkages, by the configuration measured at each phosphorus.
+function psStat(ps) {
+  if (!ps || !ps.length) return '';
+  const n = (k) => ps.filter((p) => p[2] === k).length;
+  const parts = [['Sp', n('Sp')], ['Rp', n('Rp')]].filter(([, c]) => c).map(([k, c]) => `${c} ${k}`);
+  return `<div class="stat"><div class="v">${esc(parts.join(' · '))}</div>` +
+    `<div class="l">phosphorothioate linkages</div></div>`;
 }
 
 // ------------------------------------------------------------------ viewer

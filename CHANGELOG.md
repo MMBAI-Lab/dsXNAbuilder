@@ -6,6 +6,25 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+### Added
+- The configuration of every phosphorothioate is assigned and reported. It is read from the
+  built coordinates with the CIP priorities S > O3′ > O5′ > OP of IUPAC Recommendations 2016
+  (Blackburn et al. (2017) *Pure Appl Chem* 89:653), and comes out as `Rp` or `Sp` in a REMARK
+  record of the PDB file, in the build summary of the page and in the CLI. modXNA's PS1 and PS2
+  fragments share one geometry at phosphorus, so the configuration is the one the transplant
+  builds: PS1 puts the sulfur on the OP1 position (**Sp**) and PS2 on the OP2 position (**Rp**).
+- The convention is checked against the PDB chemical component GAV, guanosine
+  5′-(Rp)-α-thio-triphosphate, the worked example of those recommendations for a sulfur in a
+  non-bridging, non-terminal position (`tests/test_stereo.py`).
+- `docs/paper/md/systems.py` takes `--dna-ff` and `--only`, to run the same built structure
+  under different parameters.
+
+### Changed
+- `*R` and `*S` are no longer unverified aliases and build what their names say: `*S` is `*1`
+  (Sp) and `*R` is `*2` (Rp). **`*R` used to be an alias of PS1 and `*S` of PS2, which is the
+  reverse of the measured assignment.** A bare `*` still warns, now naming the configuration it
+  builds.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added

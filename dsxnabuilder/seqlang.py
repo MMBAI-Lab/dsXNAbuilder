@@ -273,15 +273,15 @@ def _tokenize(body: str, catalog: Catalog, aliases: AliasTable, default_chem: st
 
 def _read_thioate(body: str, i: int, aliases: AliasTable, strand: str,
                   issues: List[Issue]) -> Tuple[_Tok, int]:
-    """A phosphorothioate linkage at ``i``: ``*``, ``*1``, ``*2`` (``*R``/``*S``
-    are aliases whose stereochemistry is not verified)."""
+    """A phosphorothioate linkage at ``i``: ``*``, ``*1``/``*S`` (Sp) or
+    ``*2``/``*R`` (Rp)."""
     suf = body[i + 1:i + 2]
     tok = f"*{suf}" if suf in ("R", "S", "1", "2") else "*"
     code = aliases.linkage.get(tok)
     if tok == "*":
         issues.append(Issue("warning", None, "PS_STEREO_UNSPECIFIED",
-                            f"phosphorothioate without stereo label; {code} is used "
-                            "(write *1 or *2 to choose the retained oxygen)",
+                            f"phosphorothioate without stereo label; {code} (Sp) is used "
+                            "(write *1/*S for Sp or *2/*R for Rp)",
                             {"fragment": code}, strand))
     elif tok in aliases.unverified:
         issues.append(Issue("warning", None, "UNVERIFIED_ALIAS",

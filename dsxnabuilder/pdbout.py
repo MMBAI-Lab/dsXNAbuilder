@@ -115,6 +115,13 @@ def remarks(res: BuildResult, fiber_provenance: Optional[dict] = None,
         if residue_index:
             out.append(f"modXNA {residue_index.get('modxna_version', '?')} "
                        f"@{str(residue_index.get('modxna_commit', '?'))[:7]}")
+    ps = [(r.chain, r.resseq, r.flags["ps_config"]) for r in res.residues
+          if r.flags.get("ps_config")]
+    if ps:
+        out.append("phosphorothioate configuration, read from these coordinates with the "
+                   "CIP priorities S > O3' > O5' > OP (IUPAC Recommendations 2016, "
+                   "Blackburn et al. (2017) Pure Appl Chem 89:653):")
+        out.append("  " + ", ".join(f"{c}/{i} {k}" for c, i, k in ps))
     if res.custom_names:
         out.append("residue names chosen by the user: " + ", ".join(
             f"{v}={k}" for k, v in sorted(res.custom_names.items())))

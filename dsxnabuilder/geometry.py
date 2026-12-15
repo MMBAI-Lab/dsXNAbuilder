@@ -378,6 +378,21 @@ def signed_volume(c: Dict[str, np.ndarray], centre: str, a: str, b: str, d: str)
     return float(np.dot(np.cross(c[a] - o, c[b] - o), c[d] - o))
 
 
+def cip_descriptor(c: Dict[str, np.ndarray], centre: str, first: str, second: str,
+                   third: str) -> str:
+    """"R" or "S" at ``centre`` from its three highest-priority substituents,
+    the lowest one left out: "R" when they run clockwise seen from the side
+    opposite that lowest substituent.
+
+    The caller ranks the substituents; this is only the geometry. Checked
+    against the PDB chemical component GAV (guanosine 5'-(Rp)-alpha-thio-
+    triphosphate), the worked example of IUPAC Recommendations 2016 for a
+    sulfur in a non-bridging, non-terminal position (Blackburn et al. (2017)
+    Pure Appl Chem 89:653, doi 10.1515/pac-2016-0202).
+    """
+    return "R" if signed_volume(c, centre, first, second, third) < 0 else "S"
+
+
 # --------------------------------------------------------------------------
 # Sugar pseudorotation (Altona & Sundaralingam 1972)
 # --------------------------------------------------------------------------

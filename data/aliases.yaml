@@ -51,22 +51,25 @@ base:
 
 # ---- enlaces internucleotidicos -------------------------------------------
 linkage:
-  '*':   PS1   # fosforotioato, diastereomero por defecto
-  '*1':  PS1   # fosforotioato que retiene OP2
-  '*2':  PS2   # fosforotioato que retiene OP1
-  '*R':  PS1   # NO VERIFICADO (ver 'unverified')
-  '*S':  PS2   # NO VERIFICADO (ver 'unverified')
+  '*':   PS1   # fosforotioato, diastereomero por defecto (Sp)
+  '*1':  PS1   # S en la posicion OP1 del andamio, retiene OP2 -> Sp
+  '*2':  PS2   # S en la posicion OP2 del andamio, retiene OP1 -> Rp
+  '*S':  PS1   # igual que *1
+  '*R':  PS2   # igual que *2
 
 # ---- entradas cuya asignacion absoluta falta confirmar --------------------
-unverified:
-  - "*R"
-  - "*S"
+unverified: []
 notes:
   stereo: >
     Los esqueletos modificados en el fosforo del catalogo modXNA vienen en
     pares XX1/XX2 que difieren en cual de los oxigenos proquirales (OP1/OP2)
-    porta la modificacion: PS1 retiene OP2 y PS2 retiene OP1. La
-    correspondencia absoluta con los descriptores Rp/Sp depende del convenio
-    de prioridad CIP en el centro de fosforo y debe confirmarse contra la
-    documentacion de modXNA antes de habilitar los alias '*R' y '*S' en
-    produccion. Hasta entonces, use '*1'/'*2', que son inequivocos.
+    porta la modificacion. Los fragmentos PS1 y PS2 de modXNA tienen la misma
+    geometria en el fosforo, asi que la configuracion la fija dsXNAbuilder:
+    PS1 pone el S en la posicion OP1 del andamio y PS2 en la OP2 (regla de
+    reslib._phosphorus_rule). El descriptor CIP se mide sobre las coordenadas
+    construidas (build._phosphorothioate_config), con las prioridades
+    S > O3' > O5' > oxigeno no puente de las recomendaciones IUPAC 2016
+    (Blackburn et al. (2017) Pure Appl Chem 89:653), y da PS1 = Sp y
+    PS2 = Rp. El convenio se comprueba contra el componente GAV del PDB,
+    guanosina 5'-(Rp)-alfa-tio-trifosfato, que es el ejemplo resuelto de esas
+    recomendaciones para un azufre no puente y no terminal.

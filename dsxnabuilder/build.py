@@ -34,7 +34,7 @@ import numpy as np
 
 from .catalog import Catalog, default_chem
 from .fibers import FiberLibrary, FiberModel
-from .geometry import rot_x
+from .geometry import cip_descriptor, rot_x
 from .hydrogens import Template, add_hydrogens, amber_templates, amber_unit
 from .issues import Issue
 from .naming import ResidueNamer, check_names
@@ -46,6 +46,7 @@ from .substituents import orient_2o_chains
 MAX_COLUMNS = 200          # base pairs
 CLASH_DISTANCE = 2.2       # A, inter-residue heavy-atom contact reported as a clash
 O3P_RANGE = (1.45, 1.75)   # A, O3'-P distances outside it are a backbone gap
+P_BOND_MAX = 2.4           # A, bond from phosphorus (P-O 1.6, P-S 2.02)
 
 
 @dataclass
@@ -157,6 +158,8 @@ def build_duplex(top: str, bottom: str, model_id: int, lib: FiberLibrary,
     if not dry_run and residue_library is not None:
         orient_2o_chains(residues, residue_library)
     _orient_and_centre(residues, flipped)
+    if not dry_run:
+        _phosphorothioate_config(residues)
 
     result = BuildResult(model, duplex, residues, issues, flipped, namer.mapping, [],
                          phase=phase, custom_names=namer.used_custom)
@@ -272,6 +275,40 @@ def _orient_and_centre(residues: Sequence[BuiltResidue], flipped: bool) -> None:
     centre = np.array([0.0, 0.0, float(np.mean((R @ allxyz.T).T[:, 2]))])
     for r in residues:
         r.xyz = (R @ r.xyz.T).T - centre
+
+
+def _phosphorothioate_config(residues: Sequence[BuiltResidue]) -> None:
+    """Record Rp or Sp on every phosphorus that carries exactly one sulfur.
+
+    The four substituents of such a phosphorus rank S > O3' > O5' > the
+    remaining non-bridging oxygen: sulfur by atomic number, then the bridging
+    (di-coordinate) oxygens above the non-bridging one, and O3' above O5'
+    because C3' (C,C,H) outranks C5' (C,H,H). ``cip_descriptor`` turns that
+    order into the descriptor of the centre, which is read with the subscript
+    p of a phosphorus centre (Rp, Sp).
+
+    modXNA's PS1 and PS2 fragments have the same geometry, so the configuration
+    is the one the transplant builds (``reslib._phosphorus_rule``), measured
+    here on the coordinates that are written out. A phosphorodithioate carries
+    two sulfurs and is not a stereocentre.
+    """
+    last_o3: Dict[str, np.ndarray] = {}
+    for r in residues:
+        c = dict(zip(r.names, r.xyz))
+        o3_before = last_o3.get(r.chain)
+        if "O3'" in c:
+            last_o3[r.chain] = c["O3'"]
+        if o3_before is None or "P" not in c or "O5'" not in c:
+            continue
+        if np.linalg.norm(o3_before - c["P"]) > P_BOND_MAX:
+            continue           # a nick: this phosphorus has no O3' of its own
+        sulfurs = [n for n in r.names if element_of(n) == "S"
+                   and np.linalg.norm(c[n] - c["P"]) <= P_BOND_MAX]
+        oxygens = [n for n in ("OP1", "OP2") if n in c]
+        if len(sulfurs) != 1 or len(oxygens) != 1:
+            continue
+        ranked = dict(c, O3P=o3_before)
+        r.flags["ps_config"] = cip_descriptor(ranked, "P", sulfurs[0], "O3P", "O5'") + "p"
 
 
 def _check_result(result: BuildResult) -> None:

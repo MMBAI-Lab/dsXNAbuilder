@@ -1,0 +1,65 @@
+{
+ "_comment": [
+  "Guanosine 5'-(Rp)-alpha-thio-triphosphate: the worked example of IUPAC",
+  "Recommendations 2016 for a sulfur in a non-bridging, non-terminal position",
+  "(Blackburn et al. (2017) Pure Appl Chem 89:653, doi 10.1515/pac-2016-0202).",
+  "Five atoms of the PDB chemical component GAV, which the PDB itself names Rp,",
+  "from files.rcsb.org/ligands/download/GAV.cif (wwPDB data, public domain)."
+ ],
+ "name": "GUANOSINE-5'-RP-ALPHA-THIO-TRIPHOSPHATE",
+ "configuration": "Rp",
+ "model": {
+  "O5'": [
+   69.15,
+   43.74,
+   40.921
+  ],
+  "PA": [
+   68.2,
+   45.047,
+   41.084
+  ],
+  "S1A": [
+   66.952,
+   44.646,
+   42.189
+  ],
+  "O2A": [
+   67.671,
+   45.564,
+   39.76
+  ],
+  "O3A": [
+   69.125,
+   46.118,
+   41.876
+  ]
+ },
+ "ideal": {
+  "O5'": [
+   0.87,
+   1.229,
+   0.027
+  ],
+  "PA": [
+   2.257,
+   1.202,
+   0.843
+  ],
+  "S1A": [
+   1.89,
+   0.601,
+   2.843
+  ],
+  "O2A": [
+   2.86,
+   2.553,
+   0.837
+  ],
+  "O3A": [
+   3.269,
+   0.16,
+   0.147
+  ]
+ }
+}

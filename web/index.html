@@ -72,7 +72,7 @@
               <tr><td><code>fA</code></td><td>2′-fluoro-2′-deoxyribose (2′-F)</td></tr>
               <tr><td><code>eA</code></td><td>2′-O-methoxyethyl (2′-MOE) ribose</td></tr>
               <tr><td><code>+A</code> or <code>lA</code></td><td>LNA, locked nucleic acid (2′-O,4′-C-methylene-bridged ribose)</td></tr>
-              <tr><td><code>*  *1  *2</code></td><td>phosphorothioate before the next residue (*1 keeps OP2, *2 keeps OP1)</td></tr>
+              <tr><td><code>*  *1  *2</code></td><td>phosphorothioate before the next residue (*1 = *S is Sp, *2 = *R is Rp)</td></tr>
               <tr><td><code>C^5mC</code></td><td>modified base (modXNA code or alias)</td></tr>
               <tr><td><code>{PS1/MOE/RUU}</code></td><td>explicit backbone/sugar/base triplet from the residue library</td></tr>
               <tr><td><code>[m1A]</code></td><td>natural RNA modification by its MODOMICS name or residue code (<code>[Y]</code> pseudouridine, <code>[m5Cm]</code>, <code>[1MA]</code>)</td></tr>
@@ -344,7 +344,7 @@
           <tr><td><code>m</code>, <code>f</code>, <code>e</code>/<code>moe</code></td><td>sugar prefixes: 2′-O-methyl (OME), 2′-fluoro (AF2), 2′-O-methoxyethyl (MOE)</td></tr>
           <tr><td><code>+</code> or <code>l</code></td><td>LNA, locked nucleic acid: ribose with a 2′-O,4′-C-methylene bridge (e.g. <code>+A</code>, <code>+T</code>)</td></tr>
           <tr><td><code>-</code></td><td>at the ends of a line: no nucleotide (overhang); between nucleotides: abasic site</td></tr>
-          <tr><td><code>*</code>, <code>*1</code>, <code>*2</code></td><td>phosphorothioate linkage. modXNA PS1 retains OP2, PS2 retains OP1; their absolute Rp/Sp labels are not yet confirmed, so <code>*</code> alone uses PS1 and warns</td></tr>
+          <tr><td><code>*</code>, <code>*1</code>/<code>*S</code>, <code>*2</code>/<code>*R</code></td><td>phosphorothioate linkage. <code>*1</code> puts the sulfur on the OP1 position and builds the <b>Sp</b> diastereomer, <code>*2</code> on OP2 and builds <b>Rp</b>; the configuration is read from the built coordinates by the CIP rules and written in the PDB header. <code>*</code> alone uses PS1 (Sp) and warns</td></tr>
           <tr><td><code>^5mC</code></td><td>base modification (alias or modXNA base code)</td></tr>
           <tr><td><code>{PS2/MOE/M5C}</code></td><td>explicit modXNA backbone/sugar/base triplet (from the residue library); add <code>:C</code> for bases whose pairing letter is not tabulated</td></tr>
           <tr><td><code>[m1A]</code></td><td>a naturally occurring RNA modification (mod26) by its MODOMICS short name or its residue code: <code>[m1A]</code> or <code>[1MA]</code>, <code>[Y]</code> (or <code>[Ψ]</code>) for pseudouridine, <code>[m5Cm]</code> for 5,2′-O-dimethylcytidine. The name sets sugar, base and backbone; a linkage written before it replaces the backbone. The <b>modXNA library</b> tab lists them all</td></tr>
@@ -367,7 +367,7 @@
           <tr><td>sugar</td><td>2′-deoxyribose (<code>d</code>), ribose (<code>r</code>), 2′-O-methyl (<code>m</code>, OME),
             2′-fluoro-2′-deoxyribose (<code>f</code>, AF2), 2′-O-methoxyethyl (<code>e</code>, MOE), LNA (<code>+</code>)</td></tr>
           <tr><td>base</td><td>A, C, G, T, U and 5-methylcytosine (<code>C^5mC</code>) on every sugar (e.g. LNA-T, MOE-5mC, dU, rT)</td></tr>
-          <tr><td>backbone</td><td>phosphodiester, phosphorothioate PS1 (<code>*</code>, <code>*1</code>) and PS2 (<code>*2</code>)</td></tr>
+          <tr><td>backbone</td><td>phosphodiester, phosphorothioate PS1 = Sp (<code>*</code>, <code>*1</code>, <code>*S</code>) and PS2 = Rp (<code>*2</code>, <code>*R</code>)</td></tr>
           <tr><td>ends</td><td>5′-OH and 3′-OH terminal versions of all of them</td></tr>
         </tbody>
       </table>

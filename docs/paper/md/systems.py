@@ -6,9 +6,14 @@
 Run from the repository root:  python docs/paper/md/systems.py <outdir>
 Builds each duplex, writes the PDB and the advanced Amber/modXNA package
 (OPC water, truncated octahedron, 12 A buffer) for the MD use case.
+
+``--dna-ff`` picks the DNA force field of the tleap input, and ``--only``
+restricts the build to some systems; the structure does not depend on either,
+so the same coordinates can be run under different parameters.
 """
-import io, json, os, sys, zipfile
+import argparse, io, json, os, sys, zipfile
 sys.path.insert(0, ".")
+from dsxnabuilder.amberio import DNA_FF
 from dsxnabuilder.service import Session
 from dsxnabuilder.reslib import ResidueLibrary
 
@@ -44,10 +49,17 @@ SYSTEMS = {
 }
 
 if __name__ == "__main__":
-    out = sys.argv[1]
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("outdir")
+    ap.add_argument("--dna-ff", default="OL15", choices=sorted(DNA_FF))
+    ap.add_argument("--only", nargs="+", default=sorted(SYSTEMS), choices=sorted(SYSTEMS))
+    a = ap.parse_args()
+    out = a.outdir
     s = Session(residue_library=ResidueLibrary.load_default())
-    for name, req in SYSTEMS.items():
-        req = dict(req, package=True, amber={"water": "opc", "box": "octahedral", "buffer": 12.0})
+    for name in a.only:
+        req = dict(SYSTEMS[name], package=True,
+                   amber={"water": "opc", "box": "octahedral", "buffer": 12.0,
+                          "dna_ff": a.dna_ff})
         res = s.build(req)
         if not res["ok"]:
             print(name, "FAILED", [i["message"] for i in res["issues"] if i["level"] == "error"])

@@ -215,6 +215,9 @@ def summary(res: BuildResult) -> dict:
             "o3p": [round(min(d for *_, d in res.o3p), 3), round(max(d for *_, d in res.o3p), 3)]
             if res.o3p else None,
             "clashes": res.n_clashes, "name_map": res.name_map,
+            # phosphorothioate linkages: [chain, resseq, Rp | Sp]
+            "ps_config": [[r.chain, r.resseq, r.flags["ps_config"]] for r in res.residues
+                          if r.flags.get("ps_config")],
             # the residues that carry a generated name, for the renaming table
             "named": _named(res),
             # per residue, for the viewer's base and modification colouring:

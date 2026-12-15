@@ -75,7 +75,7 @@ package works from the command line, for scripting and for batches of up to 500 
 | `d(…)`, `r(…)` | DNA / RNA group |
 | `m`, `f`, `e` | 2′-O-methyl, 2′-fluoro, 2′-O-methoxyethyl sugar prefixes (`mA`, `fU`, `eT`) |
 | `+` (or `l`) | LNA, locked nucleic acid: 2′-O,4′-C-methylene-bridged ribose (`+G`, `+T`) |
-| `*`, `*1`, `*2` | phosphorothioate (PS1 keeps OP2, PS2 keeps OP1); belongs to the residue on its 3′ side |
+| `*`, `*1`/`*S`, `*2`/`*R` | phosphorothioate: `*1` builds the **Sp** diastereomer (sulfur on the OP1 position), `*2` builds **Rp**; belongs to the residue on its 3′ side |
 | `C^5mC` | base modification |
 | `{PS1/MOE/RUU}` | explicit modXNA backbone/sugar/base triplet |
 | `-` | at the ends of a line: no nucleotide (overhang); between nucleotides: abasic site (sugar-phosphate kept, no base; 2′-deoxy abasic = PDB component 3DR) |

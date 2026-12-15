@@ -157,6 +157,9 @@ def main() -> int:
         s, iss = run_example("lna", 16)
         check("modXNA residues" in s and "TRANSPLANT_STRAIN" not in iss,
               "LNA gapmer : RNA built with modXNA residues")
+        check("phosphorothioate linkages" in s and "Sp" in s,
+              "phosphorothioate configuration shown: " +
+              next(l for l in s.splitlines() if "Sp" in l or "Rp" in l))
         drv.find_element(By.CSS_SELECTOR, '#color button[data-v="modified"]').click()
         if has_canvas:
             legend = drv.find_element(By.ID, "legend").text
