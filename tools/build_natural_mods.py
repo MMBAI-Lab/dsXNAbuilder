@@ -8,7 +8,7 @@
 mod26 (https://github.com/cbergonzo/mod26) updates mod08 (Aduri et al., 2007):
 the naturally occurring modified ribonucleosides, each assembled with modXNA
 from a backbone, a sugar and a base fragment. Its MasterList.csv gives, for
-each one, the name, the MODOMICS short name, the three-letter residue code and
+each one, the name, the short name, the three-letter residue code and
 the modXNA triplet. The output keeps them with the commit and the sha256 of
 the file they come from; rows whose fragments are not in the modXNA catalogue
 are listed apart with the reason, and the inconsistencies found in the table

@@ -168,7 +168,7 @@ format. `tools/smoke_tleap.py` runs every library residue through tleap and sand
 | `tools/smoke_tleap.py` | runs tleap (and sander) on every library residue and on random modified duplexes |
 | `tools/build_data.py`, `tools/amber_residue_names.py`, `tools/build_catalog.py` | regenerate the JSON tables |
 | `tools/fetch_catalog_names.py` | fragment names and notes from the modXNA catalogue page → `data/modxna_names.json` |
-| `tools/build_natural_mods.py` | the natural RNA modifications of mod26 (name, MODOMICS short name, residue code, modXNA triplet) → `data/natural_modifications.json` |
+| `tools/build_natural_mods.py` | the natural RNA modifications of mod26 (name, short name, residue code, modXNA triplet) → `data/natural_modifications.json` |
 
 ### Rebuilding everything
 

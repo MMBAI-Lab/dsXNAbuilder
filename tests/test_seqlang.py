@@ -95,7 +95,7 @@ def test_deoxy_u_and_ribo_t_are_not_amber_canonical(catalog, aliases):
 
 
 def test_named_natural_modifications(catalog, aliases):
-    """[NAME] takes the MODOMICS short name or the residue code of a mod26 modification;
+    """[NAME] takes the short name or the residue code of a mod26 modification;
     a linkage before it replaces its backbone, as for any nucleotide."""
     d = P("r(GC)[m1A][1MA][Y][m5Cm]*1[m6Am]r(G)", "CGUUAGUC", catalog, aliases, ("RNA", "RNA"))
     res = d.top.residues

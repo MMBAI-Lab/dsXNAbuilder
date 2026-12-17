@@ -75,7 +75,7 @@
               <tr><td><code>*  *1  *2</code></td><td>phosphorothioate before the next residue (*1 = *S is Sp, *2 = *R is Rp)</td></tr>
               <tr><td><code>C^5mC</code></td><td>modified base (modXNA code or alias)</td></tr>
               <tr><td><code>{PS1/MOE/RUU}</code></td><td>explicit backbone/sugar/base triplet from the residue library</td></tr>
-              <tr><td><code>[m1A]</code></td><td>natural RNA modification by its MODOMICS name or residue code (<code>[Y]</code> pseudouridine, <code>[m5Cm]</code>, <code>[1MA]</code>)</td></tr>
+              <tr><td><code>[m1A]</code></td><td>natural RNA modification by its short name or residue code (<code>[Y]</code> pseudouridine, <code>[m5Cm]</code>, <code>[1MA]</code>)</td></tr>
               <tr><td><code>-</code></td><td>at the ends of a line: no nucleotide (overhang); between nucleotides: abasic site</td></tr>
             </tbody>
           </table>
@@ -281,7 +281,7 @@
       <p>From <a href="https://github.com/cbergonzo/mod26" target="_blank" rel="noopener">mod26</a>,
       the update of the mod08 force field for the naturally occurring modified nucleosides (Aduri
       et al. 2007), assembled with modXNA. Click one to select it above.</p>
-      <input type="search" id="n-search" placeholder="search: name, MODOMICS name or code" aria-label="search natural modifications" spellcheck="false">
+      <input type="search" id="n-search" placeholder="search: name, short name or code" aria-label="search natural modifications" spellcheck="false">
       <div class="flowtable"><table id="naturaltable"></table></div>
       <p class="hint" id="libsource"></p>
     </div>
@@ -347,7 +347,7 @@
           <tr><td><code>*</code>, <code>*1</code>/<code>*S</code>, <code>*2</code>/<code>*R</code></td><td>phosphorothioate linkage. <code>*1</code> puts the sulfur on the OP1 position and builds the <b>Sp</b> diastereomer, <code>*2</code> on OP2 and builds <b>Rp</b>; the configuration is read from the built coordinates by the CIP rules and written in the PDB header. <code>*</code> alone uses PS1 (Sp) and warns</td></tr>
           <tr><td><code>^5mC</code></td><td>base modification (alias or modXNA base code)</td></tr>
           <tr><td><code>{PS2/MOE/M5C}</code></td><td>explicit modXNA backbone/sugar/base triplet (from the residue library); add <code>:C</code> for bases whose pairing letter is not tabulated</td></tr>
-          <tr><td><code>[m1A]</code></td><td>a naturally occurring RNA modification (mod26) by its MODOMICS short name or its residue code: <code>[m1A]</code> or <code>[1MA]</code>, <code>[Y]</code> (or <code>[Ψ]</code>) for pseudouridine, <code>[m5Cm]</code> for 5,2′-O-dimethylcytidine. The name sets sugar, base and backbone; a linkage written before it replaces the backbone. The <b>modXNA library</b> tab lists them all</td></tr>
+          <tr><td><code>[m1A]</code></td><td>a naturally occurring RNA modification (mod26) by its short name or its residue code: <code>[m1A]</code> or <code>[1MA]</code>, <code>[Y]</code> (or <code>[Ψ]</code>) for pseudouridine, <code>[m5Cm]</code> for 5,2′-O-dimethylcytidine. The name sets sugar, base and backbone; a linkage written before it replaces the backbone. The <b>modXNA library</b> tab lists them all</td></tr>
         </tbody>
       </table>
       <p>In modXNA the backbone fragment of a nucleotide is its 5′ phosphate, so a linkage symbol

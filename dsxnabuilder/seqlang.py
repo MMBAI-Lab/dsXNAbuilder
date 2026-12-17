@@ -106,7 +106,7 @@ class AliasTable:
 
 
 def named_residues(entries: List[dict]) -> Dict[str, dict]:
-    """Bracket names of the natural modifications: the MODOMICS short name
+    """Bracket names of the natural modifications: the short name
     (m1A, m5Cm, Y for pseudouridine) and the residue code (1MA, PSU). Short
     names that are a canonical letter or are used twice are left out (the code
     still works)."""
@@ -325,12 +325,12 @@ def _read_named(body: str, i: int, catalog: Catalog, aliases: AliasTable,
                                  strand, i, {"char": i + 1})
     text = body[i:end + 1]
     name = body[i + 1:end].strip().replace("Ψ", "Y").replace("ψ", "Y")
-    # exact case: MODOMICS names and residue codes differ only in case at times
+    # exact case: short names and residue codes differ only in case at times
     # ([m7G] is 7-methylguanosine, [M7G] the code of N2,7,2'-O-trimethylguanosine)
     entry = aliases.named.get(name)
     if entry is None:
         raise SequenceParseError(
-            f"unknown residue name {text}: brackets take the MODOMICS name or the residue code "
+            f"unknown residue name {text}: brackets take the short name or the residue code "
             "of a natural modification (the modXNA library tab lists them)",
             "UNKNOWN_NAME", strand, i, {"name": name})
     bb, sugar, base = entry["triplet"]

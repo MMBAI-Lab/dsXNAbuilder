@@ -24,6 +24,10 @@ that built it, and the web app shows it in its footer.
   (Sp) and `*R` is `*2` (Rp). **`*R` used to be an alias of PS1 and `*S` of PS2, which is the
   reverse of the measured assignment.** A bare `*` still warns, now naming the configuration it
   builds.
+- The short names of the natural modifications are no longer described as MODOMICS names, in
+  the page, the documentation or the message of `UNKNOWN_NAME`. They are the short names
+  listed by mod26, which is what the data record; they have not been checked against
+  MODOMICS, and 14 of the 138 entries carry none (those are written by residue code).
 
 ## [0.3.0] - 2026-12-14
 
@@ -32,7 +36,7 @@ that built it, and the web app shows it in its footer.
   sander: every modXNA fragment that builds with canonical partners (188 of 228 bases, 19 of 40
   sugars, 11 of 31 backbones) and 121 naturally occurring RNA modifications from mod26, the
   update of mod08 (pseudouridine, 1-methyladenosine, N6-isopentenyladenosine, …).
-- Natural modifications are written by name in brackets: the MODOMICS short name or the
+- Natural modifications are written by name in brackets: the short name or the
   residue code (`[m1A]` or `[1MA]`, `[Y]` or `[Ψ]` for pseudouridine, `[m5Cm]`). A linkage
   before the name replaces its backbone. An unknown name is the error `UNKNOWN_NAME`, an
   unclosed bracket `BAD_NAME`.
@@ -42,7 +46,7 @@ that built it, and the web app shows it in its footer.
   modification and an explicit triplet for anything else.
 - Pairing letters of the 108 bases of the natural modifications in `data/base_pairing.yaml`:
   the nucleoside each one derives from, by its name in mod26 (inosine pairs as G).
-- `data/natural_modifications.json` and `tools/build_natural_mods.py`: name, MODOMICS short
+- `data/natural_modifications.json` and `tools/build_natural_mods.py`: name, short
   name, residue code and modXNA triplet of each mod26 modification, with the commit and sha256
   of its table. Rows of the table that share a triplet keep the one the modXNA catalogue names
   its base after (t6A is left out: the base T6A is N6-methyl-N6-threonylcarbamoyladenosine).
