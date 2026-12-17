@@ -6,6 +6,10 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+This is the version the article describes. The sequence notation, the PDB header, the
+topology package and the command line are stable from here on, and a change that breaks
+any of them goes in a new major version.
+
 ### Added
 - The configuration of every phosphorothioate is assigned and reported. It is read from the
   built coordinates with the CIP priorities S > O3′ > O5′ > OP of IUPAC Recommendations 2016
