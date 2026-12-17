@@ -6,6 +6,8 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
+
 This is the version the article describes. The sequence notation, the PDB header, the
 topology package and the command line are stable from here on, and a change that breaks
 any of them goes in a new major version.
@@ -123,3 +125,5 @@ First public version.
 [0.2.1]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.2.1
 
 [0.3.0]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v0.3.0
+
+[1.0.0]: https://github.com/MMBAI-Lab/dsXNAbuilder/releases/tag/v1.0.0
