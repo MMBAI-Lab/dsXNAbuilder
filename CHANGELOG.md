@@ -6,6 +6,12 @@ that built it, and the web app shows it in its footer.
 
 ## [Unreleased]
 
+### Changed
+- The page and the README no longer name the source of the table of natural modifications,
+  which is to be published on its own. The table is still credited, with the commit and the
+  sha256 of the file it comes from, in `LICENSES/README.md`, and the rebuild instructions
+  point there. Nothing about what the builder offers changes.
+
 ## [1.0.0] - 2026-12-17
 
 This is the version the article describes. The sequence notation, the PDB header, the
