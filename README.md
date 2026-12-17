@@ -41,8 +41,7 @@ package works from the command line, for scripting and for batches of up to 500 
   The library also holds:
   - every other modXNA fragment that builds, with canonical partners (188 of 228 bases, 19 of
     40 sugars, 11 of 31 backbones);
-  - 121 naturally occurring RNA modifications from
-    [mod26](https://github.com/cbergonzo/mod26), the update of mod08, such as pseudouridine.
+  - 121 naturally occurring RNA modifications, such as pseudouridine.
 
   They are chosen in the tab's residue selector, which only offers what is prebuilt, or written
   directly: natural modifications by name (`[m1A]`, `[Y]` for pseudouridine, `[m5Cm]`),
@@ -168,7 +167,7 @@ format. `tools/smoke_tleap.py` runs every library residue through tleap and sand
 | `tools/smoke_tleap.py` | runs tleap (and sander) on every library residue and on random modified duplexes |
 | `tools/build_data.py`, `tools/amber_residue_names.py`, `tools/build_catalog.py` | regenerate the JSON tables |
 | `tools/fetch_catalog_names.py` | fragment names and notes from the modXNA catalogue page → `data/modxna_names.json` |
-| `tools/build_natural_mods.py` | the natural RNA modifications of mod26 (name, short name, residue code, modXNA triplet) → `data/natural_modifications.json` |
+| `tools/build_natural_mods.py` | the natural RNA modifications (name, short name, residue code, modXNA triplet) of the source table named in [LICENSES/README.md](LICENSES/README.md) → `data/natural_modifications.json` |
 
 ### Rebuilding everything
 
@@ -177,8 +176,8 @@ python tools/fetch_3dna.py
 python tools/derive_fiber_models.py
 tools/update_cpptraj.sh                       # AMBERHOME=/opt/amber26 by default
 git clone https://github.com/modxna/modxna external/modxna
-git clone https://github.com/cbergonzo/mod26 external/mod26
 python tools/build_catalog.py --modxna external/modxna
+# the table of natural modifications: see LICENSES/README.md for where it comes from
 python tools/build_natural_mods.py --mod26 external/mod26
 python tools/build_residue_library.py --set extended --jobs 8
 python tools/smoke_tleap.py --prune           # tleap and sander on every residue in a duplex
